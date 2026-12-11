@@ -25,7 +25,7 @@ Lakukan ini sebelum mengisi dokumen.
 
 ## 2. Isi dokumennya
 
-Buka sesi di folder app baru, lalu kirim (ganti bagian dalam kurung):
+Buka sesi di folder app baru dengan model Opus, lalu kirim (ganti bagian dalam kurung):
 
 ```
 Aku mau buat app [nama] untuk [siapa], supaya [tujuan]. Fitur utamanya [fitur].
@@ -40,7 +40,7 @@ Periksa PRD, UI/UX, ERD, dan API. Pastikan tidak ada lagi `{{` atau `[ISI`.
 
 ## 4. Mulai coding
 
-Pakai model minimal Opus dengan plugin Design, Security Guidance, dan Engineering. Kirim:
+Model dan plugin tiap sesi ada di tabel "Model dan plugin per sesi" di `docs/rencana-sesi.md`: Opus untuk sesi berat, Sonnet untuk pekerjaan rutin. Buka sesi baru dengan model sesuai tabel itu, dan ganti model hanya di batas sesi. Kirim:
 
 ```
 Kerjakan sesi 1 di Rencana Sesi. Baca PROGRESS.md dulu, lalu dokumen di kolom Baca.

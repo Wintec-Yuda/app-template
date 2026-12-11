@@ -8,10 +8,11 @@ Kalau folder `versi-lokal/` masih ada, tanya dulu sebelum mengisi dokumen atau c
 
 ## Wajib sebelum coding
 
-- Model minimal **Opus**. Sonnet dan Haiku tidak dipakai untuk coding.
-- Plugin **Design**, **Security Guidance**, dan **Engineering** terpasang.
+- Model mengikuti tabel "Model dan plugin per sesi" di `docs/rencana-sesi.md`: **Opus** untuk sesi berlabel Opus, **Sonnet** untuk sesi berlabel Sonnet. Haiku tidak dipakai.
+- Plugin **Design**, **Security Guidance**, dan **Engineering** terpasang, tetapi hanya dipanggil di sesi yang tercantum di tabel itu.
+- Model tidak diganti di tengah sesi. Kalau macet (gagal dua kali di masalah yang sama), catat di `PROGRESS.md`, lalu minta user membuka sesi baru dengan Opus.
 
-Di awal setiap sesi coding, cek kedua hal ini. Kalau ada yang kurang atau tidak bisa dipastikan, berhenti, sebutkan apa yang kurang, dan jangan menulis kode sampai user membereskannya.
+Di awal setiap sesi coding, cek model dan plugin. Kalau sesi berlabel Opus tapi modelnya lebih rendah, atau ada plugin yang kurang, atau tidak bisa dipastikan, berhenti, sebutkan apa yang kurang, dan jangan menulis kode sampai user membereskannya. Sesi berlabel Sonnet yang berjalan di Opus boleh dilanjutkan, tetapi beri tahu user bahwa itu lebih boros kuota.
 
 ## Awal setiap sesi
 

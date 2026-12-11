@@ -4,13 +4,40 @@ Satu sesi untuk satu target yang hasilnya bisa dites.
 
 ## Sebelum mulai
 
-Coding wajib memakai model minimal **Opus** (bukan Sonnet atau Haiku) dan ketiga plugin di bawah. Di awal sesi, AI mengecek keduanya. Kalau ada yang kurang, AI berhenti dan memberi tahu, tanpa menulis kode. Kolom Kapan menunjukkan kapan plugin itu dipakai.
+Model dan plugin ditentukan per sesi, supaya kuota tidak habis di pekerjaan rutin. Di awal sesi, AI mengecek model dan plugin sesuai tabel di bawah. Kalau ada yang kurang, AI berhenti dan memberi tahu, tanpa menulis kode.
 
-| Plugin | Dipakai untuk | Kapan |
+- **Opus:** sesi mengisi dokumen, arsitektur, auth dan keamanan, skema data, rilis, dan bug yang macet.
+- **Sonnet:** pekerjaan rutin seperti CRUD, layar web dan mobile, styling, dan tes sederhana.
+- Model tidak diganti di tengah sesi. Ganti di batas sesi. Kalau macet (gagal dua kali di masalah yang sama), catat di `PROGRESS.md`, lalu buka sesi baru dengan Opus.
+- Ketiga plugin tetap terpasang, tetapi hanya dipanggil di sesi yang tercantum di tabel. Engineering juga boleh dipanggil kapan saja untuk debug atau code review kalau user meminta.
+
+| Plugin | Dipakai untuk |
+| --- | --- |
+| Design | Meninjau tab UI/UX dan tampilan |
+| Security Guidance | Memeriksa keamanan kode |
+| Engineering | Keputusan arsitektur, strategi testing, code review, dan debug |
+
+## Model dan plugin per sesi
+
+Sesi mengisi dokumen (sebelum sesi 1) memakai Opus dengan plugin Design dan Engineering.
+
+| Sesi | Model | Plugin |
 | --- | --- | --- |
-| Design | Meninjau tab UI/UX dan tampilan | Saat menyusun UI/UX dan sesi web serta mobile |
-| Security Guidance | Memeriksa keamanan kode | Semua sesi coding |
-| Engineering | Keputusan arsitektur, strategi testing, code review, dan debug | Saat menyusun dokumen teknis dan semua sesi coding |
+| 1 | Opus | Security Guidance, Engineering |
+| 2 | Opus | Security Guidance |
+| 3 | Opus | Security Guidance |
+| 4 | Sonnet | Security Guidance |
+| 5 | Sonnet | Design, Security Guidance |
+| 6 | Sonnet | Design |
+| 7 | Opus | Security Guidance |
+| 8 | Sonnet | Design, Security Guidance |
+| 9 | Sonnet | Design |
+| 10 | Sonnet | Engineering |
+| 11 | Opus | Security Guidance |
+| 12 | Sonnet | Security Guidance |
+| 13 | Sonnet | Design |
+| 14 | Sonnet | Design |
+| 15 | Sonnet | Engineering |
 
 ## Cara menentukan target
 
