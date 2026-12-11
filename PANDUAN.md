@@ -25,15 +25,14 @@ Lakukan ini sebelum mengisi dokumen.
 
 ## 2. Isi dokumennya
 
-Buka sesi di folder app baru dengan model Sonnet dan plugin Design, lalu kirim (ganti bagian dalam kurung):
+Buka sesi di folder app baru dengan model Sonnet, lalu kirim (ganti bagian dalam kurung):
 
 ```
 Aku mau buat app [nama] untuk [siapa], supaya [tujuan]. Fitur utamanya [fitur].
 Versinya [lokal atau online].
 Baca PANDUAN.md, lalu isi semua {{...}} dan [ISI] di docs/, README.md, CLAUDE.md, dan PROGRESS.md.
 Gaya UI/UX sudah dikunci di docs/ui-ux.md: jangan mencari gaya baru, ikuti token, font, ikon, dan komponennya.
-Buat mockup layar data app ini saja (daftar, detail, form Tambah/Ubah, kosong, dialog hapus; web dan mobile) di docs/mockup/,
-dengan menyalin docs/mockup/sumber/data-*.html dan mengganti isinya. Layar akun tidak dibuat ulang.
+Tidak perlu mockup gambar; tulis isi layar data app ini di docs/ui-ux.md saja.
 Tanya dulu kalau ada yang belum jelas. Jangan coding.
 ```
 
@@ -41,7 +40,7 @@ Gaya UI/UX **tidak diubah per app**. Kalau ada yang perlu diubah (misalnya warna
 
 ## 3. Baca hasilnya
 
-Periksa PRD, UI/UX, ERD, dan API. Lihat gambar mockup layar datanya: cocok dengan isi app? Pastikan tidak ada lagi `{{` atau `[ISI`.
+Periksa PRD, UI/UX, ERD, dan API. Pastikan tidak ada lagi `{{` atau `[ISI`.
 
 ## 4. Mulai coding
 

@@ -33,6 +33,11 @@ Sesi mengisi dokumen (sebelum sesi 1) memakai Sonnet dengan plugin Design dan En
 | 10 | Sonnet | - |
 | 11 | Sonnet | Design, Engineering |
 
+## Aturan tampilan (sesi 4 dan 6)
+
+- Tidak ada mockup. Baca `docs/ui-ux.md` (Gaya, Komponen, Cara merancang layar); pakai token, Inter, dan ikon Lucide, tanpa SVG, warna, atau font sendiri.
+- Sebelum commit: screenshot tiap layar (web 1280 dan 390 px; mobile di simulator atau HP), periksa terhadap `ui-ux.md`, jalankan design-critique dan accessibility-review, lalu perbaiki yang menyimpang.
+
 ## Cara menentukan target
 
 1. Ambil fitur dari PRD.
@@ -51,9 +56,9 @@ Sesi dengan implementasi yang sama digabung jadi satu (auth BE, web, mobile), su
 | 1 | Setup repo, Docker, Prisma, GitHub Actions, keamanan dasar, dan /health | Semua service jalan, test lulus di Actions | Arsitektur, DevOps, ERD, Keamanan |
 | 2 | BE: auth lengkap (register, verifikasi email, Redis, worker, login, token, refresh token, logout, lupa password) | Test auth lulus, kode masuk di Mailpit | Auth, API, Keamanan, Testing |
 | 3 | BE: CRUD {{data}} | Test {{data}}, validasi, dan hak akses lulus | ERD, API, Keamanan, Testing |
-| 4 | Web: akun dan {{data}}; logika (klien API, hook data, form) ditaruh di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk, ganti password, dan kelola {{data}}; test komponen dan E2E web lulus | UI/UX, mockup, Auth, API, Testing |
+| 4 | Web: akun dan {{data}}; logika (klien API, hook data, form) ditaruh di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk, ganti password, dan kelola {{data}}; test komponen dan E2E web lulus | UI/UX, Auth, API, Testing |
 | 5 | Realtime: gateway di BE dan event di web (opsional) | Test event lulus, dua tab sinkron | Realtime, API, Testing |
-| 6 | Mobile: akun, {{data}}, dan realtime; hanya tampilan, memakai ulang logika di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk dan kelola {{data}} di HP, sinkron dengan web; test mobile lulus | UI/UX, mockup, Auth, API, Realtime, Testing |
+| 6 | Mobile: akun, {{data}}, dan realtime; hanya tampilan, memakai ulang logika di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk dan kelola {{data}} di HP, sinkron dengan web; test mobile lulus | UI/UX, Auth, API, Realtime, Testing |
 | 7 | Rilis 1: jalankan semua di Docker, README, dan video demo | Daftar cek Rilis 1 di tab Rilis terpenuhi | Rilis, DevOps, Testing |
 
 ### Rilis 2

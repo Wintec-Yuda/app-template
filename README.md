@@ -57,6 +57,5 @@ cd apps/mobile && npx expo start
 ## Dokumen
 
 - Dokumen: folder `docs/` (mulai dari `docs/prd.md`)
-- Gambar layar: `docs/mockup/`
 - Urutan mengerjakan: `docs/rencana-sesi.md`
 - Sudah sampai mana: `PROGRESS.md`

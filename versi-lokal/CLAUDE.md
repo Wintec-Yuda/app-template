@@ -16,14 +16,14 @@ Di awal setiap sesi coding, cek plugin. Kalau ada plugin yang kurang atau tidak 
 2. Buka `docs/rencana-sesi.md`, cari sesi yang diminta.
 3. Baca hanya dokumen di kolom Baca sesi itu.
 
-Nama di kolom Baca sama dengan nama file di `docs/` (huruf kecil; UI/UX = `ui-ux.md`; mockup = `docs/mockup/`).
+Nama di kolom Baca sama dengan nama file di `docs/` (huruf kecil; UI/UX = `ui-ux.md`).
 
 ## Aturan
 
 - Kerjakan sesi yang diminta saja. Jangan mengerjakan target sesi lain.
 - Kalau user meminta beberapa sesi berurutan dalam satu percakapan (misalnya "sesi 2 dan 3"), kerjakan satu per satu: selesaikan target, test lulus, perbarui `PROGRESS.md`, dan commit sebelum mulai sesi berikutnya. Panggil plugin yang tercantum untuk masing-masing sesi. Kalau percakapan sudah terasa panjang atau ada masalah yang macet, berhenti setelah commit dan minta user membuka sesi baru.
 - Jangan menambah fitur yang tidak ada di `docs/prd.md`.
-- Gaya UI/UX sudah terkunci di `docs/ui-ux.md` dan `docs/mockup/`: pakai tokennya, Inter, dan ikon Lucide. Jangan membuat font, warna, atau SVG sendiri. Sesi 4 dan 6 membandingkan screenshot dengan mockup sebelum commit.
+- Gaya UI/UX sudah terkunci di `docs/ui-ux.md` (tanpa mockup gambar): pakai tokennya, Inter, dan ikon Lucide. Jangan membuat font, warna, atau SVG sendiri. Sesi 4 dan 6 memeriksa screenshot terhadap `ui-ux.md` dengan design-critique sebelum commit.
 - Fitur bertanda Rilis 2 (R2) tidak dibuat sebelum sesi 8.
 - Kalau dokumen kurang jelas atau saling bertentangan, tanya dulu.
 - Kalau keputusan berubah, perbarui dokumen di `docs/` pada sesi yang sama.

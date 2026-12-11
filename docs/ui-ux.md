@@ -88,7 +88,7 @@ Gaya sudah **dikunci di template** dan dipakai semua app. Jangan mencari gaya ba
 
 ### Warna
 
-Terang dipakai sejak Rilis 1; gelap menyusul di R2. Nama di kolom pertama adalah nama token yang sama di `colors.ts` (mobile), Tailwind / CSS variable (web), dan mockup. Komponen memakai nama, bukan kode warna.
+Terang dipakai sejak Rilis 1; gelap menyusul di R2. Nama di kolom pertama adalah nama token yang sama di `colors.ts` (mobile), Tailwind / CSS variable (web). Komponen memakai nama, bukan kode warna.
 
 | Token | Terang | Gelap | Dipakai untuk |
 | --- | --- | --- | --- |
@@ -127,7 +127,7 @@ Judul besar memakai jarak huruf -0,02 em. Teks input di mobile minimal 16 px.
 
 ## Komponen
 
-Semua komponen memakai token di atas. Contoh gambarnya ada di `mockup/data-web.png`, `mockup/data-mobile.png`, dan `mockup/akun-*.png`; kode HTML-nya di `mockup/sumber/style.css`.
+Semua komponen memakai token di atas. Tidak ada mockup: model dan skill Design merancang layarnya langsung dari aturan di bagian ini.
 
 | Komponen | Aturan |
 | --- | --- |
@@ -184,22 +184,15 @@ Bahasa Indonesia dan Inggris; awalnya mengikuti bahasa perangkat (selain keduany
 - Keduanya: hapus {{data}} meminta konfirmasi lewat dialog, dan berhasil atau gagal diberi tahu lewat toast.
 - Layar akun memakai isi yang sama di web dan mobile.
 
-## Gambar layar
+## Cara merancang layar
 
-Gambar ini adalah **acuan wajib**: sesi 4 dan 6 membandingkan hasilnya dengan gambar. Kalau gambar berbeda dengan teks, ikuti gambar untuk tampilan dan teks untuk perilaku. Layar akun dan contoh layar data generik sudah ada di template; app baru hanya membuat gambar layar datanya sendiri (lihat `PANDUAN.md`).
+Tidak ada mockup gambar. Layar dirancang dan dibuat langsung oleh model dengan skill Design, hanya dari aturan di dokumen ini:
 
-| Gambar | Isi |
-| --- | --- |
-| `mockup/akun-mobile.png` | Login, Register (input salah), Verifikasi, Lupa password, Kode reset, Password baru |
-| `mockup/akun-web.png` | Enam layar akun yang sama di web |
-| `mockup/data-web.png` | Contoh generik: daftar + detail, Tambah, Ubah, dialog hapus, kosong, toast |
-| `mockup/data-mobile.png` | Contoh generik: daftar, detail, Tambah, Ubah, kosong, dialog hapus |
-| `mockup/data-web-gelap.png`, `mockup/akun-gelap.png` | Tema gelap (R2) |
-| `mockup/arah-a.png`, `mockup/arah-b.png` | Dua arah yang dibandingkan; lihat `mockup/KEPUTUSAN-GAYA.md` |
+- Pakai token warna, Inter, ikon Lucide, skala tipografi, jarak, sudut, dan komponen di atas. Jangan menambah gaya baru.
+- Layar akun: kartu 400 px di tengah (web) atau satu kolom (mobile), logo, judul Display, subjudul, form, tombol utama selebar form, tautan di bawah. Kode 6 angka memakai satu kotak "Input kode".
+- Layar data: daftar berkelompok dengan baris 64 px; web memakai sidebar, daftar, dan detail dua kolom; mobile memakai layar terpisah dengan tombol Tambah melayang.
+- Sebelum commit, jalankan design-critique dan accessibility-review pada tampilan hasilnya (screenshot web 1280 dan 390 px; mobile di simulator atau HP), lalu perbaiki yang tidak sesuai aturan di dokumen ini.
 
-Sumber HTML-nya ada di `mockup/sumber/`: salin satu file `data-*.html`, ganti isinya dengan data app, buka di browser (Chrome atau Edge), lalu simpan gambar layar sebagai `docs/mockup/<nama>.png`. `style.css` memuat semua token di atas; app tidak boleh menambah gaya baru di sana.
+## Kenapa gaya ini
 
-![Mobile: layar akun](mockup/akun-mobile.png)
-![Web: layar akun](mockup/akun-web.png)
-![Web: contoh layar data](mockup/data-web.png)
-![Mobile: contoh layar data](mockup/data-mobile.png)
+Dipilih dari dua arah yang dibandingkan: A (Plus Jakarta Sans, indigo, kartu terpisah berbayangan, longgar) dan B (Inter, teal, daftar datar berpemisah garis, rapat). B menang karena hierarkinya lebih mudah dipindai, cocok untuk data apa saja (catatan, tugas, transaksi, kontak), mengisi web lebar tanpa ruang kosong, semua kontrasnya lulus AA, dan datar sehingga mudah sama di web dan mobile. Gaya A tidak dipakai.
