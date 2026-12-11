@@ -46,8 +46,8 @@ Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo) jala
 | Compose | File terpisah `docker-compose.prod.yml`, ditambah Caddy untuk HTTPS, tanpa Mailpit |
 | Port | Hanya Caddy yang terbuka ke internet |
 | Restart | Semua service menyala lagi otomatis (`restart: unless-stopped`) |
-| Deploy | Otomatis (CD) untuk API dan web, dipasang di sesi 10. Push ke `main` dan test lulus, lalu GitHub Actions masuk ke VPS lewat SSH: cadangkan database, `git pull`, `docker compose -f docker-compose.prod.yml up -d --build`, cek `GET /health`. APK tetap dibuat manual. Kerja harian di branch lain, karena masuk ke `main` berarti naik ke produksi |
-| Test otomatis | GitHub Actions menjalankan test tiap push |
+| Deploy | Otomatis (CD) untuk API dan web, dipasang di sesi 7. Push ke `main` dan test lulus, lalu GitHub Actions masuk ke VPS lewat SSH: cadangkan database, `git pull`, `docker compose -f docker-compose.prod.yml up -d --build`, cek `GET /health`. APK tetap dibuat manual. Kerja harian di branch lain, karena masuk ke `main` berarti naik ke produksi |
+| Test otomatis | GitHub Actions menjalankan test saat pull request dan saat masuk ke `main`, bukan tiap push. Tiap bagian (api, web, mobile, shared) hanya dijalankan kalau foldernya berubah, dan cache `npm` dipakai |
 | Backup | Database dicadangkan tiap hari ke bucket R2 terpisah yang privat (di luar server), sejak Rilis 1; cara memulihkan dicoba sekali |
 | Cek kesehatan | API punya `GET /health` (tanpa `/v1`) |
 | Log | Ukuran log Docker dibatasi supaya disk tidak penuh |

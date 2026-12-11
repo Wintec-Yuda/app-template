@@ -40,7 +40,7 @@ Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo) jala
 
 | Bagian | Aturan |
 | --- | --- |
-| Test otomatis | GitHub Actions menjalankan test tiap push |
+| Test otomatis | GitHub Actions menjalankan test saat pull request dan saat masuk ke `main`, bukan tiap push. Tiap bagian (api, web, mobile, shared) hanya dijalankan kalau foldernya berubah, dan cache `npm` dipakai |
 | Cek kesehatan | API punya `GET /health` (tanpa `/v1`) |
 
 ## Aturan

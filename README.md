@@ -9,8 +9,8 @@
 | Git | Sesi 1 | Homebrew atau bawaan Xcode Command Line Tools |
 | Node (versi di `.nvmrc`) | Sesi 1 | nvm atau Homebrew |
 | Docker Desktop | Sesi 1 | Unduh dari docker.com, buka sekali dan setujui izinnya |
-| Expo Go di HP Android | Sesi 8 | Play Store |
-| Android Studio | Sesi 11 (Rilis 2) | Unduh dari developer.android.com |
+| Expo Go di HP Android | Sesi 6 | Play Store |
+| Android Studio | Sesi 8 (Rilis 2) | Unduh dari developer.android.com |
 | Xcode (opsional, untuk iOS) | Saat rilis | App Store |
 
 PostgreSQL, Redis, dan Mailpit tidak perlu dipasang, karena jalan di dalam Docker.

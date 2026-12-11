@@ -4,11 +4,11 @@
 
 ## Wajib sebelum coding
 
-- Model mengikuti tabel "Model dan plugin per sesi" di `docs/rencana-sesi.md`: **Opus** untuk sesi berlabel Opus, **Sonnet** untuk sesi berlabel Sonnet. Haiku tidak dipakai.
-- Plugin **Design**, **Security Guidance**, dan **Engineering** terpasang, tetapi hanya dipanggil di sesi yang tercantum di tabel itu.
-- Model tidak diganti di tengah sesi. Kalau macet (gagal dua kali di masalah yang sama), catat di `PROGRESS.md`, lalu minta user membuka sesi baru dengan Opus.
+- Semua sesi memakai **Sonnet**. Opus hanya untuk masalah yang macet. Haiku tidak dipakai.
+- Plugin **Design**, **Security Guidance**, dan **Engineering** terpasang, tetapi hanya dipanggil di sesi yang tercantum di tabel "Model dan plugin per sesi" di `docs/rencana-sesi.md`.
+- Model tidak diganti di tengah sesi. Kalau macet (gagal dua kali di masalah yang sama), catat di `PROGRESS.md`, lalu minta user membuka sesi baru dengan Opus untuk masalah itu saja.
 
-Di awal setiap sesi coding, cek model dan plugin. Kalau sesi berlabel Opus tapi modelnya lebih rendah, atau ada plugin yang kurang, atau tidak bisa dipastikan, berhenti, sebutkan apa yang kurang, dan jangan menulis kode sampai user membereskannya. Sesi berlabel Sonnet yang berjalan di Opus boleh dilanjutkan, tetapi beri tahu user bahwa itu lebih boros kuota.
+Di awal setiap sesi coding, cek plugin. Kalau ada plugin yang kurang atau tidak bisa dipastikan, berhenti, sebutkan apa yang kurang, dan jangan menulis kode sampai user membereskannya. Sesi yang berjalan di Opus boleh dilanjutkan, tetapi beri tahu user bahwa itu lebih boros kuota.
 
 ## Awal setiap sesi
 
@@ -20,9 +20,10 @@ Nama di kolom Baca sama dengan nama file di `docs/` (huruf kecil; UI/UX = `ui-ux
 
 ## Aturan
 
-- Kerjakan satu sesi saja. Jangan mengerjakan target sesi lain.
+- Kerjakan sesi yang diminta saja. Jangan mengerjakan target sesi lain.
+- Kalau user meminta beberapa sesi berurutan dalam satu percakapan (misalnya "sesi 2 dan 3"), kerjakan satu per satu: selesaikan target, test lulus, perbarui `PROGRESS.md`, dan commit sebelum mulai sesi berikutnya. Panggil plugin yang tercantum untuk masing-masing sesi. Kalau percakapan sudah terasa panjang atau ada masalah yang macet, berhenti setelah commit dan minta user membuka sesi baru.
 - Jangan menambah fitur yang tidak ada di `docs/prd.md`.
-- Fitur bertanda Rilis 2 (R2) tidak dibuat sebelum sesi 11.
+- Fitur bertanda Rilis 2 (R2) tidak dibuat sebelum sesi 8.
 - Kalau dokumen kurang jelas atau saling bertentangan, tanya dulu.
 - Kalau keputusan berubah, perbarui dokumen di `docs/` pada sesi yang sama.
 
@@ -45,4 +46,4 @@ Kalau saat bekerja ketemu dokumen yang salah, kurang, atau aturan yang tidak coc
 
 ## Akhir setiap sesi
 
-Test lulus, `PROGRESS.md` diperbarui, lalu commit.
+Test bagian yang dikerjakan lulus di komputer sendiri, `PROGRESS.md` diperbarui, lalu commit. Jangan menunggu GitHub Actions.

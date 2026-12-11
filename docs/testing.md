@@ -61,10 +61,12 @@ Test wajib ada di BE, web, dan mobile. Porsi terbesar di integration test BE, ka
 
 | Test | Dijalankan |
 | --- | --- |
-| BE, `packages/shared`, dan komponen web serta mobile | Otomatis di GitHub Actions tiap push |
+| Test bagian yang sedang dikerjakan (BE, `packages/shared`, komponen web atau mobile) | Lokal di setiap sesi; cukup bagian yang berubah |
+| Semua test non-E2E | Otomatis di GitHub Actions saat pull request dan saat masuk ke `main`, hanya untuk folder yang berubah |
 | E2E (Playwright dan Maestro) | Manual sebelum tiap rilis |
 
 ## Aturan
 
 - Database test terpisah dari database development.
-- Satu bagian dianggap selesai kalau test-nya lulus.
+- Satu bagian dianggap selesai kalau test-nya lulus di komputer sendiri; Actions menjadi gerbang sebelum merge, bukan penunggu tiap sesi.
+- E2E cukup satu alur utama per platform: daftar, verifikasi, masuk, tambah, ubah, hapus. Layar lain dicakup test komponen.

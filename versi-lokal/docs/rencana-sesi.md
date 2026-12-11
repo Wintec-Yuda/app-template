@@ -1,15 +1,13 @@
 # Rencana Sesi
 
-Satu sesi untuk satu target yang hasilnya bisa dites.
+Satu sesi untuk satu target yang hasilnya bisa dites. Sesi yang berurutan dan kecil boleh dikerjakan dalam satu percakapan (lihat "Sesi berurutan"), supaya konteks tidak dimuat ulang.
 
 ## Sebelum mulai
 
-Model dan plugin ditentukan per sesi, supaya kuota tidak habis di pekerjaan rutin. Di awal sesi, AI mengecek model dan plugin sesuai tabel di bawah. Kalau ada yang kurang, AI berhenti dan memberi tahu, tanpa menulis kode.
+Semua sesi memakai **Sonnet**, supaya kuota hemat. Opus hanya dipakai kalau macet. Di awal sesi, AI mengecek plugin sesuai tabel di bawah. Kalau ada yang kurang, AI berhenti dan memberi tahu, tanpa menulis kode.
 
-- **Opus:** sesi mengisi dokumen, arsitektur, auth dan keamanan, skema data, rilis, dan bug yang macet.
-- **Sonnet:** pekerjaan rutin seperti CRUD, layar web dan mobile, styling, dan tes sederhana.
-- Model tidak diganti di tengah sesi. Ganti di batas sesi. Kalau macet (gagal dua kali di masalah yang sama), catat di `PROGRESS.md`, lalu buka sesi baru dengan Opus.
-- Ketiga plugin tetap terpasang, tetapi hanya dipanggil di sesi yang tercantum di tabel. Engineering juga boleh dipanggil kapan saja untuk debug atau code review kalau user meminta.
+- Model tidak diganti di tengah sesi. Kalau macet (gagal dua kali di masalah yang sama), catat di `PROGRESS.md`, lalu buka sesi baru dengan Opus untuk masalah itu saja, lalu kembali ke Sonnet.
+- Ketiga plugin tetap terpasang, tetapi hanya dipanggil di sesi yang tercantum di tabel. Tanda `-` berarti tidak ada plugin: cukup ikuti dokumen di kolom Baca. Engineering juga boleh dipanggil kapan saja untuk debug atau code review kalau user meminta.
 
 | Plugin | Dipakai untuk |
 | --- | --- |
@@ -19,25 +17,21 @@ Model dan plugin ditentukan per sesi, supaya kuota tidak habis di pekerjaan ruti
 
 ## Model dan plugin per sesi
 
-Sesi mengisi dokumen (sebelum sesi 1) memakai Opus dengan plugin Design dan Engineering.
+Sesi mengisi dokumen (sebelum sesi 1) memakai Sonnet dengan plugin Design dan Engineering.
 
 | Sesi | Model | Plugin |
 | --- | --- | --- |
-| 1 | Opus | Security Guidance, Engineering |
-| 2 | Opus | Security Guidance |
-| 3 | Opus | Security Guidance |
-| 4 | Sonnet | Security Guidance |
-| 5 | Sonnet | Design, Security Guidance |
+| 1 | Sonnet | Security Guidance, Engineering |
+| 2 | Sonnet | Security Guidance |
+| 3 | Sonnet | - |
+| 4 | Sonnet | Design |
+| 5 | Sonnet | - |
 | 6 | Sonnet | Design |
-| 7 | Opus | Security Guidance |
-| 8 | Sonnet | Design, Security Guidance |
-| 9 | Sonnet | Design |
-| 10 | Sonnet | Engineering |
-| 11 | Opus | Security Guidance |
-| 12 | Sonnet | Security Guidance |
-| 13 | Sonnet | Design |
-| 14 | Sonnet | Design |
-| 15 | Sonnet | Engineering |
+| 7 | Sonnet | Engineering |
+| 8 | Sonnet | Security Guidance |
+| 9 | Sonnet | Security Guidance |
+| 10 | Sonnet | - |
+| 11 | Sonnet | Design, Engineering |
 
 ## Cara menentukan target
 
@@ -48,30 +42,28 @@ Sesi mengisi dokumen (sebelum sesi 1) memakai Opus dengan plugin Design dan Engi
 
 ## Daftar target
 
+Sesi dengan implementasi yang sama digabung jadi satu (auth BE, web, mobile), supaya konteks tidak dimuat ulang.
+
 ### Rilis 1
 
 | Sesi | Target | Selesai kalau | Baca |
 | --- | --- | --- | --- |
 | 1 | Setup repo, Docker, Prisma, GitHub Actions, keamanan dasar, dan /health | Semua service jalan, test lulus di Actions | Arsitektur, DevOps, ERD, Keamanan |
-| 2 | BE: register, verifikasi email, Redis, dan worker | Test verifikasi lulus, kode masuk di Mailpit | Auth, API, Keamanan, Testing |
-| 3 | BE: login, token (termasuk setelah verifikasi), refresh token, logout, dan lupa password | Test auth lulus | Auth, API, Testing |
-| 4 | BE: CRUD {{data}} | Test {{data}}, validasi, dan hak akses lulus | ERD, API, Keamanan, Testing |
-| 5 | Web: akun; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk, dan ganti password | UI/UX, mockup, Auth, API, Testing |
-| 6 | Web: {{data}} | Test komponen dan E2E web lulus | UI/UX, mockup, API, Testing |
-| 7 | Realtime: gateway di BE dan event di web (opsional) | Test event lulus, dua tab sinkron | Realtime, API, Testing |
-| 8 | Mobile: akun; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk di HP, dan ganti password | UI/UX, mockup, Auth, API, Testing |
-| 9 | Mobile: {{data}} dan realtime | Test mobile lulus, sinkron dengan web | UI/UX, mockup, API, Realtime, Testing |
-| 10 | Rilis 1: jalankan semua di Docker, README, dan video demo | Daftar cek Rilis 1 di tab Rilis terpenuhi | Rilis, DevOps, Testing |
+| 2 | BE: auth lengkap (register, verifikasi email, Redis, worker, login, token, refresh token, logout, lupa password) | Test auth lulus, kode masuk di Mailpit | Auth, API, Keamanan, Testing |
+| 3 | BE: CRUD {{data}} | Test {{data}}, validasi, dan hak akses lulus | ERD, API, Keamanan, Testing |
+| 4 | Web: akun dan {{data}}; logika (klien API, hook data, form) ditaruh di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk, ganti password, dan kelola {{data}}; test komponen dan E2E web lulus | UI/UX, mockup, Auth, API, Testing |
+| 5 | Realtime: gateway di BE dan event di web (opsional) | Test event lulus, dua tab sinkron | Realtime, API, Testing |
+| 6 | Mobile: akun, {{data}}, dan realtime; hanya tampilan, memakai ulang logika di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk dan kelola {{data}} di HP, sinkron dengan web; test mobile lulus | UI/UX, mockup, Auth, API, Realtime, Testing |
+| 7 | Rilis 1: jalankan semua di Docker, README, dan video demo | Daftar cek Rilis 1 di tab Rilis terpenuhi | Rilis, DevOps, Testing |
 
 ### Rilis 2
 
 | Sesi | Target | Selesai kalau | Baca |
 | --- | --- | --- | --- |
-| 11 | Login Google: BE, web, mobile | Test login Google lulus di ketiganya | Auth, API, UI/UX, Testing |
-| 12 | Foto: BE, web, mobile (opsional) | Test upload lulus, foto tampil di web dan mobile | CDN, API, UI/UX, Keamanan, Testing |
-| 13 | Deeplink: detail di web dan mobile (opsional) | Link {{SLUG}}:// membuka data yang benar | Deeplink, UI/UX, Testing |
-| 14 | Mode gelap dan dua bahasa: web, mobile, dan email | Semua layar benar di kedua tema dan kedua bahasa | UI/UX, Auth, Testing |
-| 15 | Rilis 2: cek ulang, README, dan video demo baru | Daftar cek Rilis 2 di tab Rilis terpenuhi | Rilis, DevOps, Testing |
+| 8 | Login Google: BE, web, mobile | Test login Google lulus di ketiganya | Auth, API, UI/UX, Testing |
+| 9 | Foto: BE, web, mobile (opsional) | Test upload lulus, foto tampil di web dan mobile | CDN, API, UI/UX, Keamanan, Testing |
+| 10 | Deeplink: detail di web dan mobile (opsional) | Link {{SLUG}}:// membuka data yang benar | Deeplink, UI/UX, Testing |
+| 11 | Mode gelap dan dua bahasa: web, mobile, dan email; lalu Rilis 2: cek ulang, README, dan video demo baru | Semua layar benar di kedua tema dan kedua bahasa, dan daftar cek Rilis 2 di tab Rilis terpenuhi | UI/UX, Auth, Rilis, DevOps, Testing |
 
 ## Kalimat pembuka sesi
 
@@ -81,7 +73,23 @@ Salin, lalu ganti angkanya:
 Kerjakan sesi 1 di Rencana Sesi. Baca PROGRESS.md dulu, lalu dokumen di kolom Baca.
 ```
 
+## Sesi berurutan
+
+Beberapa sesi boleh dikerjakan dalam satu percakapan kalau semuanya terpenuhi:
+
+- Sesinya berurutan dan saling bergantung, dan semuanya berlabel Sonnet.
+- Tiap sesi tetap selesai penuh sebelum yang berikutnya: test lulus, `PROGRESS.md` diperbarui, lalu commit.
+- Berhenti dan buka sesi baru kalau percakapan sudah panjang, atau ada masalah yang macet.
+
+Pasangan yang cocok: 2 dan 3 (BE), 4 dan 5 (web dan realtime), 8 sampai 10 (Rilis 2 yang opsional). Sesi 1, 6, 7, dan 11 dikerjakan sendiri-sendiri karena besar atau berisiko.
+
+Kalimat pembuka:
+
+```
+Kerjakan sesi 2 dan 3 berurutan di Rencana Sesi. Baca PROGRESS.md dulu, lalu dokumen di kolom Baca tiap sesi.
+```
+
 ## Di setiap sesi
 
 - Awal: baca PROGRESS.md dan dokumen yang terkait target.
-- Akhir: test lulus, PROGRESS.md diperbarui, lalu commit.
+- Akhir: test bagian yang dikerjakan lulus di komputer sendiri, PROGRESS.md diperbarui, lalu commit. Tidak perlu menunggu GitHub Actions di tiap sesi.

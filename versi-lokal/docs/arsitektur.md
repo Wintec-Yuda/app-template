@@ -58,10 +58,11 @@ Rincian ada di tab ERD, API, Auth, Realtime, CDN, Deeplink, dan DevOps. Urutan m
 | Bagian | Dibagi menjadi |
 | --- | --- |
 | `apps/api` | Modul `auth`, `users`, `{{model}}`, `mail`, `realtime`, `storage` |
-| `apps/web` | Folder per fitur: `auth`, `{{model}}` |
-| `apps/mobile` | Folder per fitur: `auth`, `{{model}}` |
-| `packages/shared` | Skema validasi Zod, tipe data, teks `id.json` dan `en.json`, warna |
+| `apps/web` | Folder per fitur: `auth`, `{{model}}`; hanya tampilan, routing, dan penyimpanan token (cookie httpOnly) |
+| `apps/mobile` | Folder per fitur: `auth`, `{{model}}`; hanya tampilan, navigasi, dan penyimpanan token (`expo-secure-store`) |
+| `packages/shared` | Skema validasi Zod, tipe data, teks `id.json` dan `en.json`, warna, klien API (penyimpanan token disuntikkan oleh web atau mobile), hook TanStack Query per fitur, hook realtime, dan logika form |
 
-- Yang dipakai web dan mobile ditaruh di `packages/shared`, jangan disalin.
+- Yang dipakai web dan mobile ditaruh di `packages/shared`, jangan disalin. Logika (ambil data, refresh token, realtime, validasi form) ditulis sekali di `packages/shared` saat mengerjakan web; sesi mobile hanya membuat tampilan dan memakai ulang hook yang sudah ada.
+- `packages/shared` tidak boleh mengimpor `next`, `react-native`, atau `expo`. Hal yang beda antar platform (penyimpanan token, alamat socket) diberikan dari luar.
 - BE tetap memvalidasi sendiri lewat DTO.
 - `npm install` dijalankan sekali di folder utama.
