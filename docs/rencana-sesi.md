@@ -11,13 +11,13 @@ Semua sesi memakai **Sonnet**, supaya kuota hemat. Opus hanya dipakai kalau mace
 
 | Plugin | Dipakai untuk |
 | --- | --- |
-| Design | Meninjau tab UI/UX dan tampilan |
+| Design | Design-critique (hierarki, konsistensi dengan mockup) dan aksesibilitas tampilan |
 | Security Guidance | Memeriksa keamanan kode |
 | Engineering | Keputusan arsitektur, strategi testing, code review, dan debug |
 
 ## Model dan plugin per sesi
 
-Sesi mengisi dokumen (sebelum sesi 1) memakai Sonnet dengan plugin Design dan Engineering.
+Sesi mengisi dokumen (sebelum sesi 1) memakai Sonnet dengan plugin Design dan Engineering. Di sesi ini gaya tidak dicari lagi: cukup mengikuti `docs/ui-ux.md`, lalu membuat mockup layar data app itu saja di `docs/mockup/`.
 
 | Sesi | Model | Plugin |
 | --- | --- | --- |
@@ -32,6 +32,12 @@ Sesi mengisi dokumen (sebelum sesi 1) memakai Sonnet dengan plugin Design dan En
 | 9 | Sonnet | Security Guidance |
 | 10 | Sonnet | - |
 | 11 | Sonnet | Design, Security Guidance, Engineering |
+
+## Aturan tampilan (sesi 4 dan 6)
+
+- Sebelum menulis layar, baca `docs/ui-ux.md` dan semua gambar di `docs/mockup/` (akun, contoh data generik, dan mockup layar data app). Pakai token, Inter, ikon Lucide, dan komponen di sana; jangan membuat SVG, warna, atau font sendiri.
+- Sebelum commit: ambil screenshot tiap layar (web 1280 px dan 390 px; mobile di simulator atau HP), bandingkan satu per satu dengan mockupnya (jarak, ukuran huruf, warna, ikon, keadaan kosong, dialog, toast), lalu perbaiki bedanya.
+- Panggil plugin Design: **design-critique** (hierarki, kepadatan, konsistensi dengan mockup, web lebar tidak kosong) selain **accessibility-review** (kontras, target sentuh 44 px, fokus keyboard, label). Catat hasilnya satu-dua baris di `PROGRESS.md`.
 
 ## Cara menentukan target
 
@@ -51,9 +57,9 @@ Sesi dengan implementasi yang sama digabung jadi satu (auth BE, web, mobile), su
 | 1 | Setup repo, Docker, Prisma, GitHub Actions, keamanan dasar, dan /health | Semua service jalan, test lulus di Actions | Arsitektur, DevOps, ERD, Keamanan |
 | 2 | BE: auth lengkap (register, verifikasi email, Redis, worker, login, token, refresh token, logout, lupa password) | Test auth lulus, kode masuk di Mailpit | Auth, API, Keamanan, Testing |
 | 3 | BE: CRUD {{data}} | Test {{data}}, validasi, dan hak akses lulus | ERD, API, Keamanan, Testing |
-| 4 | Web: akun dan {{data}}; logika (klien API, hook data, form) ditaruh di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk, ganti password, dan kelola {{data}}; test komponen dan E2E web lulus | UI/UX, mockup, Auth, API, Testing |
+| 4 | Web: akun dan {{data}}; logika (klien API, hook data, form) ditaruh di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk, ganti password, dan kelola {{data}}; test komponen dan E2E web lulus; screenshot web (lebar 1280 dan 390 px) sudah dibandingkan dengan mockup, dan perbedaannya diperbaiki | UI/UX, mockup, Auth, API, Testing |
 | 5 | Realtime: gateway di BE dan event di web (opsional) | Test event lulus, dua tab sinkron | Realtime, API, Testing |
-| 6 | Mobile: akun, {{data}}, dan realtime; hanya tampilan, memakai ulang logika di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk dan kelola {{data}} di HP, sinkron dengan web; test mobile lulus | UI/UX, mockup, Auth, API, Realtime, Testing |
+| 6 | Mobile: akun, {{data}}, dan realtime; hanya tampilan, memakai ulang logika di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk dan kelola {{data}} di HP, sinkron dengan web; test mobile lulus; screenshot simulator atau HP sudah dibandingkan dengan mockup, dan perbedaannya diperbaiki | UI/UX, mockup, Auth, API, Realtime, Testing |
 | 7 | Rilis 1: deploy, CD, backup harian, APK, dan halaman download | Daftar cek Rilis 1 di tab Rilis terpenuhi | Rilis, DevOps, Testing |
 
 ### Rilis 2
