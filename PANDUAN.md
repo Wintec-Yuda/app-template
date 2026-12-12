@@ -4,20 +4,24 @@
 
 ```
 cd ~/PROJECTS
-cp -R template-app nama-app-baru
+cp -R app-template app-[nama app]
 ```
+
+Nama folder app selalu `app-[nama app]` di `~/PROJECTS`.
 
 ## 2. Isi dokumennya
 
-Buka sesi di folder app baru dengan model Sonnet, lalu kirim (ganti bagian dalam kurung):
+Buka sesi di folder app baru dengan model **Opus** (hanya untuk mengisi dokumen; sesi coding tetap Sonnet), lalu kirim (ganti bagian dalam kurung siku):
 
 ```
-Aku mau buat app [nama] untuk [siapa], supaya [tujuan]. Fitur utamanya [fitur].
-Baca PANDUAN.md, lalu isi semua {{...}} dan [ISI] di docs/ (kecuali {{DOMAIN}} di docs/online.md, biarkan), README.md, CLAUDE.md, dan PROGRESS.md.
-Gaya UI/UX sudah dikunci di docs/ui-ux.md: jangan mencari gaya baru, ikuti token, font, ikon, dan komponennya.
-Tidak perlu mockup gambar; tulis isi layar data app ini di docs/ui-ux.md saja.
-Tanya dulu kalau ada yang belum jelas. Jangan coding.
+Nama app: [nama app]
+Folder ini: ~/PROJECTS/app-[nama app]. Slug: nama folder tanpa strip (app-todo jadi apptodo).
+
+Baca CLAUDE.md dan PANDUAN.md, lalu isi semua {{...}} dan [ISI] di docs/, README.md, CLAUDE.md, dan PROGRESS.md untuk app ini. Tentukan sendiri paket Android, data utama, fitur, modul opsional, dan pecahan sesi di rencana-sesi.md. Biarkan {{DOMAIN}} di docs/online.md, dan jangan ubah docs/ui-ux.md.
+Jangan coding dan jangan commit. Kalau ada yang benar-benar tidak bisa kamu putuskan sendiri, tanya sekali saja. Di akhir, cek dengan grep bahwa tidak ada {{ atau [ISI yang tersisa, lalu rangkum keputusan dan asumsimu.
 ```
+
+Kalau mau Opus tidak menebak isi PRD dari nama saja, ganti baris pertama dengan satu kalimat ide, misalnya `App: Todo List untuk mahasiswa`.
 
 Gaya UI/UX **tidak diubah per app**. Kalau ada yang perlu diubah (misalnya warna aksen), ubah di template, bukan di app.
 
@@ -27,7 +31,7 @@ Periksa PRD, UI/UX, ERD, dan API. Pastikan tidak ada lagi `{{` atau `[ISI`, kecu
 
 ## 4. Mulai coding
 
-Semua sesi memakai Sonnet. Plugin tiap sesi ada di tabel "Model dan plugin per sesi" di `docs/rencana-sesi.md`. Pakai Opus hanya kalau sebuah masalah macet, dan ganti model hanya di batas sesi. Kirim:
+Semua sesi coding memakai Sonnet. Plugin tiap sesi ada di tabel "Model dan plugin per sesi" di `docs/rencana-sesi.md`. Pakai Opus hanya kalau sebuah masalah macet, dan ganti model hanya di batas sesi. Kirim:
 
 ```
 Kerjakan sesi 1 di Rencana Sesi. Baca PROGRESS.md dulu, lalu dokumen di kolom Baca.
@@ -38,8 +42,8 @@ Kerjakan sesi 1 di Rencana Sesi. Baca PROGRESS.md dulu, lalu dokumen di kolom Ba
 Selesai satu rilis, buka sesi di `~/PROJECTS`, lalu kirim (ganti nama foldernya):
 
 ```
-Baca "Usulan untuk template" di [nama-app]/PROGRESS.md. Tampilkan dulu usulannya.
-Yang aku setujui, masukkan ke template-app (docs/ kalau terdampak). Jangan bawa hal yang khusus app itu.
+Baca "Usulan untuk template" di app-[nama app]/PROGRESS.md. Tampilkan dulu usulannya.
+Yang aku setujui, masukkan ke app-template (docs/ kalau terdampak). Jangan bawa hal yang khusus app itu.
 ```
 
 ## Isian

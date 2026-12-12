@@ -6,7 +6,7 @@ Satu sesi untuk satu target yang hasilnya bisa dites. Sesi yang berurutan dan ke
 
 ## Sebelum mulai
 
-Semua sesi memakai **Sonnet**, supaya kuota hemat. Opus hanya dipakai kalau macet. Di awal sesi, AI mengecek plugin sesuai tabel di bawah. Kalau ada yang kurang, AI berhenti dan memberi tahu, tanpa menulis kode.
+Semua sesi coding memakai **Sonnet**, supaya kuota hemat. Opus hanya dipakai untuk sesi mengisi dokumen (sebelum sesi 1) dan kalau macet. Di awal sesi, AI mengecek plugin sesuai tabel di bawah. Kalau ada yang kurang, AI berhenti dan memberi tahu, tanpa menulis kode.
 
 - Model tidak diganti di tengah sesi. Kalau macet (gagal dua kali di masalah yang sama), catat di `PROGRESS.md`, lalu buka sesi baru dengan Opus untuk masalah itu saja, lalu kembali ke Sonnet.
 - Ketiga plugin tetap terpasang, tetapi hanya dipanggil di sesi yang tercantum di tabel. Tanda `-` berarti tidak ada plugin: cukup ikuti dokumen di kolom Baca. Engineering juga boleh dipanggil kapan saja untuk debug atau code review kalau user meminta.
@@ -19,7 +19,7 @@ Semua sesi memakai **Sonnet**, supaya kuota hemat. Opus hanya dipakai kalau mace
 
 ## Model dan plugin per sesi
 
-Sesi mengisi dokumen (sebelum sesi 1) memakai Sonnet dengan plugin Design dan Engineering. Di sesi ini gaya tidak dicari lagi dan tidak ada mockup: cukup mengikuti `docs/ui-ux.md`.
+Sesi mengisi dokumen (sebelum sesi 1) memakai **Opus** dengan plugin Design dan Engineering; tidak ada kode ditulis di sesi ini. Di sesi ini gaya tidak dicari lagi dan tidak ada mockup: cukup mengikuti `docs/ui-ux.md`.
 
 | Sesi | Model | Plugin |
 | --- | --- | --- |
