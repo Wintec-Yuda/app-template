@@ -21,7 +21,7 @@ Kalau login dengan akun yang belum diverifikasi, user diarahkan ke Verifikasi ko
 
 ## Layar
 
-Tanda **R2** berarti baru dibuat di Rilis 2; selebihnya Rilis 1.
+Tanda **R2** berarti baru dibuat di Rilis 2; selebihnya Rilis 1. **Rilis 1 hanya web**; semua aturan "Mobile" di dokumen ini dipakai mulai Rilis 2 (sesi 7).
 
 | Layar | Isi |
 | --- | --- |

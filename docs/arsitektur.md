@@ -1,11 +1,11 @@
 # Arsitektur {{NAMA_APP}}
 
-Satu API NestJS melayani web dan mobile: data lewat REST, kabar perubahan lewat Socket.IO.
+Satu API NestJS melayani web (Rilis 1) dan mobile (Rilis 2): data lewat REST, kabar perubahan lewat Socket.IO.
 
 ```
 Web (Next.js)  ──┐  REST + Socket.IO
                  ├───────────────────▶ API (NestJS) ──▶ PostgreSQL
-Mobile (Expo)  ──┘                       │    │
+Mobile (Rilis 2) ┘                       │    │
                                          │    └──▶ Foto: folder lokal (Rilis 2)
                                          ▼
                                        Redis ──▶ Worker ──▶ Email (Mailpit)
@@ -24,7 +24,7 @@ Rincian ada di tab ERD, API, Auth, Realtime, CDN, Deeplink, dan DevOps. Urutan m
 | Auth | JWT (web: cookie httpOnly; mobile: header Authorization), password di-hash dengan bcrypt |
 | Realtime | Socket.IO |
 | Web | Next.js, TypeScript |
-| Mobile | React Native (Expo), TypeScript |
+| Mobile (Rilis 2) | React Native (Expo), TypeScript |
 | File | Folder lokal, dibuka lewat /uploads (Rilis 2) |
 | Deeplink | Skema {{SLUG}}://, Expo Router (Rilis 2) |
 | Worker | BullMQ dan Redis, email lewat SMTP ke Mailpit |
@@ -48,7 +48,7 @@ Rincian ada di tab ERD, API, Auth, Realtime, CDN, Deeplink, dan DevOps. Urutan m
   apps/
     api/               NestJS (port 3000) dan worker, Dockerfile
     web/               Next.js (port 3001), Dockerfile
-    mobile/            Expo
+    mobile/            Expo (dibuat di Rilis 2, sesi 7)
   packages/
     shared/            dipakai web dan mobile
 ```

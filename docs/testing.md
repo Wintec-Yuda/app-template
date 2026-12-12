@@ -1,6 +1,6 @@
 # Testing {{NAMA_APP}}
 
-Test wajib ada di BE, web, dan mobile. Porsi terbesar di integration test BE, karena semua aturan dicek di sana.
+Test wajib ada di BE dan web; mobile menyusul di Rilis 2. Porsi terbesar di integration test BE, karena semua aturan dicek di sana.
 
 ## Alat
 
@@ -10,8 +10,8 @@ Test wajib ada di BE, web, dan mobile. Porsi terbesar di integration test BE, ka
 | BE | Integration | Supertest + database khusus test | Endpoint, validasi, hak akses |
 | Web | Komponen | Vitest + Testing Library | Form dan daftar {{data}} |
 | Web | E2E | Playwright | Login, tambah, ubah, hapus |
-| Mobile | Komponen | jest-expo + React Native Testing Library | Layar dan form |
-| Mobile | E2E | Maestro | Alur yang sama dengan web |
+| Mobile (Rilis 2) | Komponen | jest-expo + React Native Testing Library | Layar dan form |
+| Mobile (Rilis 2) | E2E | Maestro | Alur yang sama dengan web |
 
 ## Test wajib
 

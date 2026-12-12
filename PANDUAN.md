@@ -48,7 +48,7 @@ Yang aku setujui, masukkan ke template-app (docs/ kalau terdampak). Jangan bawa 
 | --- | --- | --- |
 | `{{NAMA_APP}}` | Nama app | Todo List |
 | `{{SLUG}}` | Nama folder dan skema link, huruf kecil tanpa spasi | apptodo |
-| `{{PAKET_ANDROID}}` | Nama paket Android, tidak bisa diganti setelah APK dibagikan | com.yuda.apptodo |
+| `{{PAKET_ANDROID}}` | Nama paket Android, dipakai mulai sesi 7 (Rilis 2), tidak bisa diganti setelah APK dibagikan | com.yuda.apptodo |
 | `{{DOMAIN}}` | Domain induk; hanya muncul di `docs/online.md`, diisi kalau mau online (sesi 12) | contoh.com |
 | `{{data}}` / `{{Data}}` | Benda utama yang dikelola | tugas / Tugas |
 | `{{model}}` | Nama tabel dan endpoint (bahasa Inggris, jamak) | tasks |

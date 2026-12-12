@@ -1,6 +1,6 @@
 # DevOps
 
-Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo) jalan langsung di Mac. Semuanya lokal, tanpa server online.
+Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo, mulai Rilis 2) jalan langsung di Mac. Semuanya lokal, tanpa server online.
 
 ## Service
 
@@ -9,7 +9,7 @@ Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo) jala
 | db | PostgreSQL 17, data di volume | 5432 | Ya |
 | api | NestJS | 3000 | Ya |
 | web | Next.js | 3001 | Ya |
-| mobile | Expo | bawaan Expo | Tidak |
+| mobile (Rilis 2) | Expo | bawaan Expo | Tidak |
 | redis | Antrean dan kode verifikasi | 6379 | Ya |
 | worker | Pengirim email, image sama dengan api | tidak ada | Ya |
 | mailpit | Kotak email tiruan; semua email dibaca di localhost:8025 | 1025, 8025 | Ya |
@@ -30,7 +30,7 @@ Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo) jala
 | JWT\_SECRET | Teks acak yang panjang |
 | WEB\_ORIGIN | `http://localhost:3001` |
 | NEXT\_PUBLIC\_API\_URL | `http://localhost:3000`; ditanam saat web di-build |
-| EXPO\_PUBLIC\_API\_URL | `http://<IP Mac>:3000` agar bisa diakses dari HP |
+| EXPO\_PUBLIC\_API\_URL (Rilis 2) | `http://<IP Mac>:3000` agar bisa diakses dari HP |
 | PHOTO\_URL | Alamat dasar foto: http://\<IP Mac>:3000/uploads |
 | REDIS\_URL | Alamat Redis |
 | SMTP\_HOST, SMTP\_PORT, SMTP\_USER, SMTP\_PASSWORD, MAIL\_FROM | Diarahkan ke Mailpit, port 1025 |
@@ -52,5 +52,5 @@ Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo) jala
 - Folder foto disimpan di volume agar tidak hilang, dan tidak di-commit.
 - Build Docker memakai folder utama sebagai context, supaya `packages/shared` ikut terbawa.
 - Node memakai versi LTS yang sama di `.nvmrc`, Dockerfile, dan GitHub Actions.
-- Port db, redis, mailpit, dan web diikat ke 127.0.0.1; hanya API yang bisa dibuka dari HP lewat WiFi.
-- HP dan Mac harus di WiFi yang sama. Kalau IP Mac berubah, ubah EXPO\_PUBLIC\_API\_URL dan PHOTO\_URL.
+- Port db, redis, mailpit, dan web diikat ke 127.0.0.1. Di Rilis 2, API juga dibuka ke WiFi supaya HP bisa mengaksesnya.
+- Rilis 2: HP dan Mac harus di WiFi yang sama. Kalau IP Mac berubah, ubah EXPO\_PUBLIC\_API\_URL dan PHOTO\_URL.

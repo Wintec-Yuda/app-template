@@ -20,7 +20,7 @@ Fitur ini dikerjakan di **Rilis 2**.
 - Foto diganti dengan nama file baru, supaya cache lama tidak tampil.
 - Foto lama dihapus saat diganti atau saat {{data}}nya dihapus.
 - Saat menambah {{data}} berfoto, {{data}} disimpan dulu baru fotonya. Kalau foto gagal, {{data}} tetap ada dan muncul pesan untuk mencoba lagi.
-- PHOTO\_URL diarahkan ke /uploads memakai IP Mac, supaya foto bisa dibuka dari HP.
+- PHOTO\_URL diarahkan ke /uploads memakai IP Mac, supaya foto bisa dibuka dari HP (Rilis 2).
 - /uploads diberi header Cross-Origin-Resource-Policy: cross-origin, karena bawaan helmet memblokir foto di web.
 - Penyimpanan file dibuat di modul storage, supaya nanti mudah dipindah ke CDN.
 

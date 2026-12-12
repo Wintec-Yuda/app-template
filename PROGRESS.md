@@ -9,11 +9,11 @@ Sesi berikutnya: **1**
 - [ ] 3. BE: CRUD {{data}}
 - [ ] 4. Web: akun dan {{data}} (logika di packages/shared)
 - [ ] 5. Realtime di BE dan web
-- [ ] 6. Mobile: akun, {{data}}, dan realtime (tampilan saja)
-- [ ] 7. Rilis 1
+- [ ] 6. Rilis 1 (web): Docker, README, video demo
 
 ## Rilis 2
 
+- [ ] 7. Mobile: akun, {{data}}, dan realtime (tampilan saja)
 - [ ] 8. Login Google
 - [ ] 9. Foto
 - [ ] 10. Deeplink

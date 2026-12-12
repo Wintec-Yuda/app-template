@@ -1,6 +1,6 @@
 # {{SLUG}}
 
-[ISI: satu kalimat tentang app]. API (NestJS + Prisma + PostgreSQL), web (Next.js), mobile (Expo). Realtime pakai Socket.IO.
+[ISI: satu kalimat tentang app]. API (NestJS + Prisma + PostgreSQL), web (Next.js); mobile (Expo) menyusul di Rilis 2. Realtime pakai Socket.IO.
 
 ## Alat yang dibutuhkan
 
@@ -9,7 +9,7 @@
 | Git | Sesi 1 | Homebrew atau bawaan Xcode Command Line Tools |
 | Node (versi di `.nvmrc`) | Sesi 1 | nvm atau Homebrew |
 | Docker Desktop | Sesi 1 | Unduh dari docker.com, buka sekali dan setujui izinnya |
-| Expo Go di HP Android | Sesi 6 | Play Store |
+| Expo Go di HP Android | Sesi 7 (Rilis 2) | Play Store |
 | Android Studio | Sesi 8 (Rilis 2) | Unduh dari developer.android.com |
 | Xcode (opsional, untuk iOS) | Saat rilis | App Store |
 
@@ -48,7 +48,7 @@ cd apps/api && npm run start:worker
 cd apps/web && npm run dev
 ```
 
-Mobile (HP dan Mac di WiFi yang sama; isi `EXPO_PUBLIC_API_URL` dengan IP Mac):
+Mobile (mulai Rilis 2, sesi 7; HP dan Mac di WiFi yang sama; isi `EXPO_PUBLIC_API_URL` dengan IP Mac):
 
 ```
 cd apps/mobile && npx expo start

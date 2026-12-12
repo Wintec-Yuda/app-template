@@ -48,7 +48,7 @@ Web dan mobile mendapat ID token dari Google, lalu API memverifikasinya dan memb
 
 Penggabungan otomatis hanya untuk email yang sudah diverifikasi Google dan beralamat `@gmail.com` atau domain Google Workspace. Selain itu, user masuk dengan password.
 
-Mobile memakai `@react-native-google-signin/google-signin` dengan development build, bukan Expo Go.
+Mobile (Rilis 2) memakai `@react-native-google-signin/google-signin` dengan development build, bukan Expo Go.
 
 ## Access token dan refresh token
 

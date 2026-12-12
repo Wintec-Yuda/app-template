@@ -1,6 +1,6 @@
 # API
 
-REST API yang dipakai web dan mobile.
+REST API yang dipakai web (Rilis 1) dan mobile (Rilis 2). Bagian yang menyebut mobile baru dipakai di sesi 7.
 
 Semua endpoint REST diawali `/v1`, misalnya `/v1/auth/login`. Perubahan yang merusak aplikasi lama dibuat di `/v2`, karena aplikasi lama di HP bisa masih dipakai. Pengecualian: GET /health untuk cek kesehatan server, tanpa awalan.
 

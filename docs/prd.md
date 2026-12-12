@@ -14,7 +14,7 @@
 
 Satu backend (BE) dipakai oleh web dan mobile.
 
-**Rilis 1** adalah inti dan dikerjakan dulu. **Rilis 2** menyusul setelah Rilis 1 jalan.
+**Rilis 1** adalah inti dan hanya BE dan web. **Rilis 2** menyusul setelah Rilis 1 jalan dan memuat mobile (semua kolom Mobile di tabel di bawah dikerjakan di Rilis 2) serta fitur bertanda 2.
 
 ### Akun
 
@@ -66,15 +66,16 @@ Warna tema dan teks terjemahan disiapkan sejak Rilis 1 supaya layar tidak perlu 
 
 ### Rilis 1
 
-- [ ] User bisa register, login, dan logout di web dan mobile.
+- [ ] User bisa register, login, dan logout di web.
 - [ ] Kode verifikasi sampai di email dan user langsung masuk setelah memasukkannya.
-- [ ] Password bisa diganti lewat kode email di web dan mobile.
-- [ ] Tambah, ubah, dan hapus {{data}} berjalan di keduanya.
+- [ ] Password bisa diganti lewat kode email di web.
+- [ ] Tambah, ubah, dan hapus {{data}} berjalan di web.
 - [ ] [ISI: hasil yang bisa dicek untuk fitur khas app]
 - [ ] User tidak bisa membuka data milik user lain.
 
 ### Rilis 2
 
+- [ ] Aplikasi mobile: semua yang ada di Rilis 1 berjalan di HP dan sinkron dengan web.
 - [ ] Login Google berhasil di web dan mobile.
 - [ ] Foto yang diunggah tampil di web dan mobile.
 - [ ] Link {{SLUG}}:// membuka detail {{data}} di aplikasi Android.
