@@ -39,7 +39,7 @@ Sesi mengisi dokumen (sebelum sesi 1) memakai Sonnet dengan plugin Design dan En
 ## Aturan tampilan (sesi 4 dan 6)
 
 - Tidak ada mockup. Sebelum menulis layar, baca `docs/ui-ux.md` (Gaya, Komponen, Layar web yang lebar, Cara merancang layar). Pakai token, Inter, ikon Lucide, dan komponen di sana; jangan membuat SVG, warna, atau font sendiri.
-- Sebelum commit: ambil screenshot tiap layar (web 1280 px dan 390 px; mobile di simulator atau HP), periksa satu per satu terhadap aturan di `ui-ux.md` (jarak, ukuran huruf, token warna, ikon Lucide, keadaan kosong, dialog, toast), lalu perbaiki yang menyimpang.
+- Sebelum commit: ambil screenshot tiap layar (web 1280 px dan 390 px; mobile di simulator atau HP), periksa satu per satu terhadap aturan di `ui-ux.md` (jarak, ukuran huruf, token warna, ikon Lucide, keadaan kosong, dialog, toast, hover, pressed, fokus, dan animasi di "Interaksi dan animasi"), lalu perbaiki yang menyimpang.
 - Panggil plugin Design: **design-critique** (hierarki, kepadatan, konsistensi dengan gaya terkunci, web lebar tidak kosong) selain **accessibility-review** (kontras, target sentuh 44 px, fokus keyboard, label). Catat hasilnya satu-dua baris di `PROGRESS.md`.
 
 ## Cara menentukan target

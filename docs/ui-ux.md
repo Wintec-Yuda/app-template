@@ -146,8 +146,44 @@ Semua komponen memakai token di atas. Tidak ada mockup: model dan skill Design m
 | Laci form (web) | Tambah / Ubah muncul dari kanan, lebar 440 px; kepala berisi judul dan tombol tutup, kaki berisi Batal dan Simpan |
 | Toast | Latar `text`, teks `bg`, ikon centang, di bawah tengah, hilang sendiri dalam 4 detik; kalau error: ikon dan pesan singkat |
 | Keadaan kosong | Ikon di kotak `primarySoft` 56 px, judul "Belum ada {{data}}", satu kalimat, tombol Tambah |
-| Loading | Daftar: 5 baris kerangka (abu `surfaceMuted`); tombol: indikator kecil menggantikan teks |
+| Loading | Lihat "Interaksi dan animasi" |
 | Logo | Kotak 40 px bulat 12 px berwarna `primary` dengan ikon Lucide putih; ganti ikon dan nama sesuai app |
+
+## Interaksi dan animasi
+
+Berlaku untuk semua komponen di web dan mobile. Tidak ada animasi dekoratif: gerakan hanya untuk memberi tahu apa yang berubah.
+
+### Keadaan komponen
+
+| Keadaan | Web | Mobile |
+| --- | --- | --- |
+| Hover | Baris daftar, menu, dan tombol sekunder: latar `surfaceMuted`. Tombol utama: sedikit lebih gelap (terang) atau lebih terang (gelap), 8% | Tidak ada |
+| Pressed | Sama dengan hover, ditambah geser 1 px ke bawah pada tombol | Opasitas 0,85 (tombol) atau latar `surfaceMuted` (baris); tanpa efek riak |
+| Fokus keyboard | Cincin 2 px `primary` dengan jarak 2 px di semua elemen yang bisa difokus, tidak boleh dihapus (`:focus-visible`) | Cincin yang sama di keyboard eksternal; input memakai garis `primary` dan cincin `primarySoft` |
+| Terpilih | Latar `primarySoft` dengan teks tetap `text`; sidebar: teks `primaryText` | Tidak ada pilihan tetap; baris ditekan lalu membuka detail |
+| Nonaktif | Latar `disabled`, teks `disabledText`, kursor biasa, tanpa hover | Sama |
+| Loading (tombol) | Teks diganti indikator 16 px; lebar tombol tetap supaya tidak melompat; tombol nonaktif | Sama |
+| Loading (daftar) | 5 baris kerangka `surfaceMuted` berdenyut pelan (opasitas 1 ke 0,6, 1,2 detik) | Sama |
+
+Target sentuh minimal 44 px; area ketuk boleh lebih besar dari tampilan visualnya.
+
+### Animasi
+
+| Yang bergerak | Gerakan | Durasi |
+| --- | --- | --- |
+| Hover, pressed, warna, fokus | Perubahan warna dan opasitas saja | 150 ms |
+| Dialog | Latar menggelap (fade), kotak fade dan naik 8 px | 200 ms |
+| Laci form (web) | Masuk dari kanan | 250 ms |
+| Layar baru (mobile) | Geser standar platform (Expo Router) | Bawaan |
+| Toast | Naik 12 px dan fade dari bawah; keluar fade | 200 ms masuk, 150 ms keluar |
+| Menu dan dropdown | Fade dan naik 4 px | 150 ms |
+| Item ditambah atau dihapus | Tidak dianimasikan; daftar langsung berubah | 0 |
+
+- Satu easing untuk semuanya: `ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`). Keluar lebih cepat daripada masuk.
+- Hanya menganimasikan `opacity` dan `transform`; jangan menganimasikan lebar, tinggi, atau tata letak.
+- Hormati `prefers-reduced-motion` di web dan pengaturan "kurangi gerakan" di mobile: semua gerakan diganti fade 100 ms, tanpa geser.
+- Tidak boleh: pantulan, goyangan, konfeti, animasi yang berulang terus (selain kerangka loading), atau animasi yang membuat user menunggu sebelum bisa bertindak.
+- Web: `transition` di CSS. Mobile: `react-native-reanimated` bawaan Expo atau `Animated`; tanpa library animasi tambahan.
 
 ## Layar web yang lebar
 
