@@ -39,7 +39,7 @@ Test wajib ada di BE dan web; mobile menyusul di Rilis 2. Porsi terbesar di inte
 - [ ] User A tidak bisa membaca, mengubah, atau menghapus {{data}} user B.
 - [ ] Request tanpa token ditolak.
 - [ ] Field yang tidak dikenal di body ditolak.
-- [ ] Event realtime sampai ke pemilik, tidak ke user lain. (kalau pakai realtime)
+- [ ] Event realtime sampai ke pemilik, tidak ke user lain. (Rilis 2, kalau pakai realtime)
 - [ ] Logout memutus koneksi realtime. (kalau pakai realtime)
 - [ ] Setelah verifikasi, dan saat membuka aplikasi dengan sesi aktif, user langsung ke daftar {{data}}.
 - [ ] Web dan mobile: error muncul setelah input ditinggalkan, dan tombol nonaktif selama form tidak valid atau sedang mengirim.

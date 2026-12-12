@@ -1,6 +1,6 @@
 # {{SLUG}}
 
-[ISI: satu kalimat tentang app]. API (NestJS + Prisma + PostgreSQL), web (Next.js); mobile (Expo) menyusul di Rilis 2. Realtime pakai Socket.IO.
+[ISI: satu kalimat tentang app]. API (NestJS + Prisma + PostgreSQL), web (Next.js); mobile (Expo) menyusul di Rilis 2. Realtime (Socket.IO) menyusul di Rilis 2.
 
 ## Alat yang dibutuhkan
 

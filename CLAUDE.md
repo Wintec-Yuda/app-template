@@ -24,7 +24,7 @@ Nama di kolom Baca sama dengan nama file di `docs/` (huruf kecil; UI/UX = `ui-ux
 - Kalau user meminta beberapa sesi berurutan dalam satu percakapan (misalnya "sesi 2 dan 3"), kerjakan satu per satu: selesaikan target, test lulus, perbarui `PROGRESS.md`, dan commit sebelum mulai sesi berikutnya. Panggil plugin yang tercantum untuk masing-masing sesi. Kalau percakapan sudah terasa panjang atau ada masalah yang macet, berhenti setelah commit dan minta user membuka sesi baru.
 - Jangan menambah fitur yang tidak ada di `docs/prd.md`.
 - Gaya UI/UX sudah terkunci di `docs/ui-ux.md` (tanpa mockup gambar): pakai tokennya, Inter, dan ikon Lucide. Jangan membuat font, warna, atau SVG sendiri. Sesi 4 dan 7 memeriksa screenshot terhadap `ui-ux.md` dengan design-critique sebelum commit.
-- Fitur bertanda Rilis 2 (R2) tidak dibuat sebelum sesi 7. Rilis 1 (sesi 1-6) hanya BE dan web: jangan membuat `apps/mobile`, deeplink, atau Expo.
+- Fitur bertanda Rilis 2 (R2) tidak dibuat sebelum sesi 6. Rilis 1 (sesi 1-5) hanya BE dan web tanpa realtime: jangan membuat Socket.IO, `apps/mobile`, deeplink, atau Expo.
 - App dibuat lokal. Sesi 12 (online, `docs/online.md`) hanya dikerjakan kalau user memintanya setelah Rilis 2; sebelum itu jangan menyiapkan VPS, domain, R2, atau CD.
 - Kalau dokumen kurang jelas atau saling bertentangan, tanya dulu.
 - Kalau keputusan berubah, perbarui dokumen di `docs/` pada sesi yang sama.

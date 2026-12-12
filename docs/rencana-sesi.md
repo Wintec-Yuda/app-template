@@ -1,6 +1,6 @@
 # Rencana Sesi
 
-Semua app dibuat **lokal** dulu (jalan di komputer sendiri, tanpa layanan berbayar). **Rilis 1 hanya web dan BE.** Semua yang berhubungan dengan mobile (aplikasi Expo, Android, deeplink) dikerjakan di Rilis 2, mulai sesi 7. Kalau nanti mau online, tambahkan sesi 12 setelah Rilis 2; tidak ada pilihan lokal atau online di awal.
+Semua app dibuat **lokal** dulu (jalan di komputer sendiri, tanpa layanan berbayar). **Rilis 1 hanya web dan BE, tanpa realtime.** Realtime (sesi 6) dan semua yang berhubungan dengan mobile (aplikasi Expo, Android, deeplink) dikerjakan di Rilis 2, mulai sesi 6. Kalau nanti mau online, tambahkan sesi 12 setelah Rilis 2; tidak ada pilihan lokal atau online di awal.
 
 Satu sesi untuk satu target yang hasilnya bisa dites. Sesi yang berurutan dan kecil boleh dikerjakan dalam satu percakapan (lihat "Sesi berurutan"), supaya konteks tidak dimuat ulang.
 
@@ -27,8 +27,8 @@ Sesi mengisi dokumen (sebelum sesi 1) memakai Sonnet dengan plugin Design dan En
 | 2 | Sonnet | Security Guidance |
 | 3 | Sonnet | - |
 | 4 | Sonnet | Design |
-| 5 | Sonnet | - |
-| 6 | Sonnet | Engineering |
+| 5 | Sonnet | Engineering |
+| 6 | Sonnet | - |
 | 7 | Sonnet | Design |
 | 8 | Sonnet | Security Guidance |
 | 9 | Sonnet | Security Guidance |
@@ -61,16 +61,16 @@ Sesi dengan implementasi yang sama digabung jadi satu (misalnya Login Google di 
 | 2 | BE: auth lengkap (register, verifikasi email, Redis, worker, login, token, refresh token, logout, lupa password) | Test auth lulus, kode masuk di Mailpit | Auth, API, Keamanan, Testing |
 | 3 | BE: CRUD {{data}} | Test {{data}}, validasi, dan hak akses lulus | ERD, API, Keamanan, Testing |
 | 4 | Web: akun dan {{data}}; logika (klien API, hook data, form) ditaruh di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk, ganti password, dan kelola {{data}}; test komponen dan E2E web lulus; screenshot web (lebar 1280 dan 390 px) sudah diperiksa terhadap `ui-ux.md` dan design-critique, dan yang menyimpang diperbaiki | UI/UX, Auth, API, Testing |
-| 5 | Realtime: gateway di BE dan event di web (opsional) | Test event lulus, dua tab sinkron | Realtime, API, Testing |
-| 6 | Rilis 1: jalankan semua di Docker, README, dan video demo web | Daftar cek Rilis 1 di tab Rilis terpenuhi | Rilis, DevOps, Testing |
+| 5 | Rilis 1: jalankan semua di Docker, README, dan video demo web | Daftar cek Rilis 1 di tab Rilis terpenuhi | Rilis, DevOps, Testing |
 
 ### Rilis 2
 
-Rilis 2 dimulai dengan mobile (sesi 7), lalu fitur tambahan yang menyentuh web dan mobile sekaligus.
+Rilis 2 dimulai dengan realtime (sesi 6, opsional) dan mobile (sesi 7), lalu fitur tambahan yang menyentuh web dan mobile sekaligus.
 
 | Sesi | Target | Selesai kalau | Baca |
 | --- | --- | --- | --- |
-| 7 | Mobile: akun, {{data}}, dan realtime; hanya tampilan, memakai ulang logika di `packages/shared`; nama paket Android `{{PAKET_ANDROID}}` dipilih di sini; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk dan kelola {{data}} di HP, sinkron dengan web; test mobile lulus; screenshot simulator atau HP sudah diperiksa terhadap `ui-ux.md` dan design-critique, dan yang menyimpang diperbaiki | UI/UX, Auth, API, Realtime, Testing |
+| 6 | Realtime: gateway di BE dan event di web (opsional) | Test event lulus, dua tab sinkron | Realtime, API, Testing |
+| 7 | Mobile: akun, {{data}}, dan realtime (kalau sesi 6 dikerjakan); hanya tampilan, memakai ulang logika di `packages/shared`; nama paket Android `{{PAKET_ANDROID}}` dipilih di sini; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk dan kelola {{data}} di HP, sinkron dengan web; test mobile lulus; screenshot simulator atau HP sudah diperiksa terhadap `ui-ux.md` dan design-critique, dan yang menyimpang diperbaiki | UI/UX, Auth, API, Realtime, Testing |
 | 8 | Login Google: BE, web, mobile | Test login Google lulus di ketiganya | Auth, API, UI/UX, Testing |
 | 9 | Foto: BE, web, mobile (opsional) | Test upload lulus, foto tampil di web dan mobile | CDN, API, UI/UX, Keamanan, Testing |
 | 10 | Deeplink: detail di web dan mobile (opsional) | Link {{SLUG}}:// membuka data yang benar | Deeplink, UI/UX, Testing |
@@ -93,7 +93,7 @@ Beberapa sesi boleh dikerjakan dalam satu percakapan kalau semuanya terpenuhi:
 - Tiap sesi tetap selesai penuh sebelum yang berikutnya: test lulus, `PROGRESS.md` diperbarui, lalu commit.
 - Berhenti dan buka sesi baru kalau percakapan sudah panjang, atau ada masalah yang macet.
 
-Pasangan yang cocok: 2 dan 3 (BE), 4 dan 5 (web dan realtime), 8 sampai 10 (Rilis 2 yang opsional). Sesi 1, 7, 11, dan 12 dikerjakan sendiri-sendiri karena besar atau berisiko.
+Pasangan yang cocok: 2 dan 3 (BE), 8 sampai 10 (Rilis 2 yang opsional). Sesi 1, 7, 11, dan 12 dikerjakan sendiri-sendiri karena besar atau berisiko.
 
 Kalimat pembuka:
 

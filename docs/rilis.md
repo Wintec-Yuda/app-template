@@ -10,7 +10,7 @@ Semua jalan di Mac, tanpa layanan berbayar. Hasilnya ditunjukkan lewat README di
 | Android (Rilis 2) | Expo Go, lalu development build (`npx expo run:android`) |
 | iOS (Rilis 2) | Video dari simulator Xcode |
 | Portfolio | Repo GitHub publik dengan README |
-| Demo | Rilis 1: video web (dua tab, memperlihatkan realtime). Rilis 2: video web dan HP berdampingan |
+| Demo | Rilis 1: video web. Rilis 2: video web dan HP berdampingan, dan realtime kalau dipakai |
 
 ## Sebelum rilis
 
@@ -31,7 +31,6 @@ Semua jalan di Mac, tanpa layanan berbayar. Hasilnya ditunjukkan lewat README di
 ### Rilis 1
 
 - [ ] Register, login, dan tambah {{data}} berhasil di web.
-- [ ] Perubahan di satu tab web langsung muncul di tab lain (kalau realtime dipakai).
 - [ ] README berisi screenshot, diagram arsitektur, badge CI, cara menjalankan, dan link video demo.
 
 ### Rilis 2

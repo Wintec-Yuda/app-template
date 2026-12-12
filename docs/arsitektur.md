@@ -1,6 +1,6 @@
 # Arsitektur {{NAMA_APP}}
 
-Satu API NestJS melayani web (Rilis 1) dan mobile (Rilis 2): data lewat REST, kabar perubahan lewat Socket.IO.
+Satu API NestJS melayani web (Rilis 1) dan mobile (Rilis 2): data lewat REST, kabar perubahan lewat Socket.IO (realtime, Rilis 2).
 
 ```
 Web (Next.js)  ──┐  REST + Socket.IO
@@ -22,7 +22,7 @@ Rincian ada di tab ERD, API, Auth, Realtime, CDN, Deeplink, dan DevOps. Urutan m
 | BE | NestJS, TypeScript, Prisma |
 | Database | PostgreSQL |
 | Auth | JWT (web: cookie httpOnly; mobile: header Authorization), password di-hash dengan bcrypt |
-| Realtime | Socket.IO |
+| Realtime (Rilis 2) | Socket.IO |
 | Web | Next.js, TypeScript |
 | Mobile (Rilis 2) | React Native (Expo), TypeScript |
 | File | Folder lokal, dibuka lewat /uploads (Rilis 2) |
@@ -62,7 +62,7 @@ Rincian ada di tab ERD, API, Auth, Realtime, CDN, Deeplink, dan DevOps. Urutan m
 | `apps/mobile` | Folder per fitur: `auth`, `{{model}}`; hanya tampilan, navigasi, dan penyimpanan token (`expo-secure-store`) |
 | `packages/shared` | Skema validasi Zod, tipe data, teks `id.json` dan `en.json`, warna, klien API (penyimpanan token disuntikkan oleh web atau mobile), hook TanStack Query per fitur, hook realtime, dan logika form |
 
-- Yang dipakai web dan mobile ditaruh di `packages/shared`, jangan disalin. Logika (ambil data, refresh token, realtime, validasi form) ditulis sekali di `packages/shared` saat mengerjakan web; sesi mobile hanya membuat tampilan dan memakai ulang hook yang sudah ada.
+- Yang dipakai web dan mobile ditaruh di `packages/shared`, jangan disalin. Logika (ambil data, refresh token, realtime, validasi form) ditulis sekali di `packages/shared` saat mengerjakan web (realtime: saat sesi 6); sesi mobile hanya membuat tampilan dan memakai ulang hook yang sudah ada.
 - `packages/shared` tidak boleh mengimpor `next`, `react-native`, atau `expo`. Hal yang beda antar platform (penyimpanan token, alamat socket) diberikan dari luar.
 - BE tetap memvalidasi sendiri lewat DTO.
 - `npm install` dijalankan sekali di folder utama.

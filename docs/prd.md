@@ -37,7 +37,7 @@ Satu backend (BE) dipakai oleh web dan mobile.
 | Ubah | 1 | Perbarui data | Tombol ubah | Layar ubah |
 | Hapus | 1 | Hapus data | Tombol hapus | Tombol hapus |
 | [ISI: fitur khas app] | [1/2] | | | |
-| Sinkron realtime (opsional) | 1 | Kirim event perubahan | Daftar ikut berubah | Daftar ikut berubah |
+| Sinkron realtime (opsional) | 2 | Kirim event perubahan | Daftar ikut berubah | Daftar ikut berubah |
 | Lampiran foto (opsional) | 2 | Simpan foto di folder lokal | Pilih file | Pilih dari galeri |
 | Link ke data (opsional) | 2 | Pakai endpoint detail | Salin link | Buka dari link |
 
