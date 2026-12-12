@@ -1,5 +1,7 @@
 # Rencana Sesi
 
+Semua app dibuat **lokal** dulu (jalan di komputer sendiri, tanpa layanan berbayar). Kalau nanti mau online, tambahkan sesi 12 setelah Rilis 2; tidak ada pilihan lokal atau online di awal.
+
 Satu sesi untuk satu target yang hasilnya bisa dites. Sesi yang berurutan dan kecil boleh dikerjakan dalam satu percakapan (lihat "Sesi berurutan"), supaya konteks tidak dimuat ulang.
 
 ## Sebelum mulai
@@ -27,11 +29,12 @@ Sesi mengisi dokumen (sebelum sesi 1) memakai Sonnet dengan plugin Design dan En
 | 4 | Sonnet | Design |
 | 5 | Sonnet | - |
 | 6 | Sonnet | Design |
-| 7 | Sonnet | Security Guidance, Engineering |
+| 7 | Sonnet | Engineering |
 | 8 | Sonnet | Security Guidance |
 | 9 | Sonnet | Security Guidance |
 | 10 | Sonnet | - |
-| 11 | Sonnet | Design, Security Guidance, Engineering |
+| 11 | Sonnet | Design, Engineering |
+| 12 (online, nanti) | Sonnet | Security Guidance, Engineering |
 
 ## Aturan tampilan (sesi 4 dan 6)
 
@@ -60,16 +63,17 @@ Sesi dengan implementasi yang sama digabung jadi satu (auth BE, web, mobile), su
 | 4 | Web: akun dan {{data}}; logika (klien API, hook data, form) ditaruh di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk, ganti password, dan kelola {{data}}; test komponen dan E2E web lulus; screenshot web (lebar 1280 dan 390 px) sudah diperiksa terhadap `ui-ux.md` dan design-critique, dan yang menyimpang diperbaiki | UI/UX, Auth, API, Testing |
 | 5 | Realtime: gateway di BE dan event di web (opsional) | Test event lulus, dua tab sinkron | Realtime, API, Testing |
 | 6 | Mobile: akun, {{data}}, dan realtime; hanya tampilan, memakai ulang logika di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk dan kelola {{data}} di HP, sinkron dengan web; test mobile lulus; screenshot simulator atau HP sudah diperiksa terhadap `ui-ux.md` dan design-critique, dan yang menyimpang diperbaiki | UI/UX, Auth, API, Realtime, Testing |
-| 7 | Rilis 1: deploy, CD, backup harian, APK, dan halaman download | Daftar cek Rilis 1 di tab Rilis terpenuhi | Rilis, DevOps, Testing |
+| 7 | Rilis 1: jalankan semua di Docker, README, dan video demo | Daftar cek Rilis 1 di tab Rilis terpenuhi | Rilis, DevOps, Testing |
 
 ### Rilis 2
 
 | Sesi | Target | Selesai kalau | Baca |
 | --- | --- | --- | --- |
 | 8 | Login Google: BE, web, mobile | Test login Google lulus di ketiganya | Auth, API, UI/UX, Testing |
-| 9 | Foto dan CDN: BE, web, mobile (opsional) | Test upload lulus, foto tampil di web dan mobile | CDN, API, UI/UX, Keamanan, Testing |
+| 9 | Foto: BE, web, mobile (opsional) | Test upload lulus, foto tampil di web dan mobile | CDN, API, UI/UX, Keamanan, Testing |
 | 10 | Deeplink: detail di web dan mobile (opsional) | Link {{SLUG}}:// membuka data yang benar | Deeplink, UI/UX, Testing |
-| 11 | Mode gelap dan dua bahasa: web, mobile, dan email; lalu Rilis 2: deploy, APK baru, dan App Links | Semua layar benar di kedua tema dan kedua bahasa, dan daftar cek Rilis 2 di tab Rilis terpenuhi | UI/UX, Auth, Rilis, DevOps, Deeplink, Testing |
+| 11 | Mode gelap dan dua bahasa: web, mobile, dan email; lalu Rilis 2: cek ulang, README, dan video demo baru | Semua layar benar di kedua tema dan kedua bahasa, dan daftar cek Rilis 2 di tab Rilis terpenuhi | UI/UX, Auth, Rilis, DevOps, Testing |
+| 12 | Online (tambahan, hanya kalau mau): VPS, domain, HTTPS, SMTP, foto ke CDN, backup, CD, APK, halaman download, dan App Links | Daftar cek online di tab Rilis terpenuhi | Online, Rilis, DevOps, Keamanan, CDN, Deeplink, Auth, Testing |
 
 ## Kalimat pembuka sesi
 
@@ -87,7 +91,7 @@ Beberapa sesi boleh dikerjakan dalam satu percakapan kalau semuanya terpenuhi:
 - Tiap sesi tetap selesai penuh sebelum yang berikutnya: test lulus, `PROGRESS.md` diperbarui, lalu commit.
 - Berhenti dan buka sesi baru kalau percakapan sudah panjang, atau ada masalah yang macet.
 
-Pasangan yang cocok: 2 dan 3 (BE), 4 dan 5 (web dan realtime), 8 sampai 10 (Rilis 2 yang opsional). Sesi 1, 6, 7, dan 11 dikerjakan sendiri-sendiri karena besar atau berisiko.
+Pasangan yang cocok: 2 dan 3 (BE), 4 dan 5 (web dan realtime), 8 sampai 10 (Rilis 2 yang opsional). Sesi 1, 6, 7, 11, dan 12 dikerjakan sendiri-sendiri karena besar atau berisiko.
 
 Kalimat pembuka:
 

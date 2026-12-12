@@ -2,7 +2,7 @@
 
 # CDN
 
-Foto {{data}} disimpan di Cloudflare R2 dan dikirim lewat CDN; database hanya menyimpan nama filenya.
+Foto {{data}} disimpan di folder di Mac dan dibuka lewat API di `/uploads`; database hanya menyimpan nama filenya. CDN tidak dipakai karena semuanya lokal.
 
 Fitur ini dikerjakan di **Rilis 2**.
 
@@ -12,15 +12,16 @@ Fitur ini dikerjakan di **Rilis 2**.
 2. API memeriksa pemilik {{data}}, jenis, dan ukuran file.
 3. API membuang data tambahan foto (misalnya lokasi GPS), menyimpan file dengan nama acak, lalu mencatat `photo_key`.
 4. API mengembalikan {{data}} berisi `photoUrl` dan mengirim `{{model}}:updated`.
-5. Client memuat foto langsung dari CDN.
+5. Client memuat foto dari /uploads.
 
 ## Aturan
 
 - Satu {{data}} satu foto: JPG, PNG, atau WebP, maksimal 2 MB.
 - Foto diganti dengan nama file baru, supaya cache lama tidak tampil.
 - Foto lama dihapus saat diganti atau saat {{data}}nya dihapus.
-- Saat ngoding, foto disimpan di folder lokal (`STORAGE_DRIVER=local`).
 - Saat menambah {{data}} berfoto, {{data}} disimpan dulu baru fotonya. Kalau foto gagal, {{data}} tetap ada dan muncul pesan untuk mencoba lagi.
-- Saat ngoding, API menyajikan folder foto di `/uploads` dan `CDN_URL` diarahkan ke sana, memakai IP Mac supaya bisa dibuka dari HP.
+- PHOTO\_URL diarahkan ke /uploads memakai IP Mac, supaya foto bisa dibuka dari HP.
+- /uploads diberi header Cross-Origin-Resource-Policy: cross-origin, karena bawaan helmet memblokir foto di web.
+- Penyimpanan file dibuat di modul storage, supaya nanti mudah dipindah ke CDN.
 
 Siapa pun yang memegang URL foto bisa membukanya. Nama acak membuatnya sulit ditebak, tetapi cara ini tidak cocok untuk file rahasia.

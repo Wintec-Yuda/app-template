@@ -1,53 +1,51 @@
 # Rilis
 
-Web dan API online dengan HTTPS, Android dibagikan sebagai APK lewat website, iOS ditampilkan lewat video.
+Semua jalan di Mac, tanpa layanan berbayar. Hasilnya ditunjukkan lewat README di GitHub dan video demo.
 
 ## Tujuan rilis
 
 | Bagian | Cara |
 | --- | --- |
-| API, web, database | Satu VPS dengan Docker Compose |
-| HTTPS dan domain | Reverse proxy Caddy: `app.{{DOMAIN}}` ke web, `api.{{DOMAIN}}` ke API |
-| Android | APK dari EAS Build, disimpan di GitHub Releases |
-| Halaman download | `/download` di web: tombol unduh APK, nomor versi, cara pasang |
-| iOS | Video dari simulator Xcode di halaman download |
+| API, web, database | Docker Compose di Mac |
+| Android | Rilis 1: Expo Go; Rilis 2: development build (`npx expo run:android`) |
+| iOS | Video dari simulator Xcode |
+| Portfolio | Repo GitHub publik dengan README |
+| Demo | Video web dan HP berdampingan, memperlihatkan realtime |
 
 ## Sebelum rilis
 
 ### Rilis 1
 
 - [ ] Semua test lulus.
-- [ ] `.env` produksi memakai password dan `JWT_SECRET` baru.
-- [ ] Database dan Redis tidak bisa diakses dari internet; Redis memakai password; Mailpit tidak dijalankan.
-- [ ] `WEB_ORIGIN`, `NEXT_PUBLIC_API_URL`, dan `EXPO_PUBLIC_API_URL` memakai alamat HTTPS produksi.
-- [ ] Database dicadangkan sebelum migrasi.
-- [ ] Layanan SMTP aktif dan domain pengirim sudah diverifikasi.
+- [ ] `.env` tidak ada di repo maupun riwayat commit; `.env.example` lengkap tanpa nilai rahasia.
+- [ ] Dari clone baru, isi `.env`, lalu `docker compose up --build` langsung jalan.
 - [ ] `npm audit` sudah dijalankan dan hasilnya ditangani.
-- [ ] Backup harian aktif dan pemulihannya sudah dicoba.
-- [ ] Bucket backup di R2 sudah dibuat, privat, dan terpisah dari bucket foto.
-- [ ] Secrets GitHub untuk deploy sudah diisi, dan deploy otomatis sudah dicoba sekali.
 
 ### Rilis 2
 
 - [ ] Semua yang di Rilis 1 dicek lagi.
-- [ ] Domain web dan sidik jari SHA-1 kunci APK terdaftar di Google Cloud Console.
-- [ ] STORAGE\_DRIVER=r2 dan CDN\_URL produksi sudah diisi; hanya bucket foto yang terhubung ke CDN.
+- [ ] `http://localhost:3001` dan sidik jari SHA-1 kunci development build terdaftar di Google Cloud Console.
 
-## Setelah rilis
+## Selesai kalau
 
 ### Rilis 1
 
-- [ ] Register, login, dan tambah {{data}} berhasil di web produksi.
-- [ ] APK bisa diunduh, dipasang, dan sinkron dengan web.
+- [ ] Register, login, dan tambah {{data}} berhasil di web.
+- [ ] Perubahan di web langsung muncul di HP, dan sebaliknya.
+- [ ] README berisi screenshot, diagram arsitektur, badge CI, cara menjalankan, dan link video demo.
 
 ### Rilis 2
 
-- [ ] Login Google berhasil di web dan APK produksi.
-- [ ] Foto tampil lewat CDN.
-- [ ] `assetlinks.json` bisa diakses dan link {{data}} membuka aplikasi Android.
+- [ ] Login Google berhasil di web dan HP.
+- [ ] Foto yang diunggah tampil di web dan HP.
+- [ ] Link `{{SLUG}}://{{model}}/<id>` membuka detail {{data}}.
+- [ ] README dan video demo sudah diperbarui.
 
 ## Aturan
 
 - Nomor versi dinaikkan setiap rilis.
-- Kunci tanda tangan APK disimpan baik; tanpa kunci yang sama, aplikasi lama tidak bisa diperbarui.
-- Nama paket Android `{{PAKET_ANDROID}}` dipakai sejak APK pertama dan tidak diganti.
+- Nama paket Android `{{PAKET_ANDROID}}` dipakai sejak sesi mobile pertama dan tidak diganti.
+
+## Online
+
+Rilis online (VPS, APK, halaman download) adalah sesi 12 dan daftar ceknya ada di `docs/online.md`.

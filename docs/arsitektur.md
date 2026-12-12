@@ -6,9 +6,9 @@ Satu API NestJS melayani web dan mobile: data lewat REST, kabar perubahan lewat 
 Web (Next.js)  ──┐  REST + Socket.IO
                  ├───────────────────▶ API (NestJS) ──▶ PostgreSQL
 Mobile (Expo)  ──┘                       │    │
-                                         │    └──▶ Foto: Cloudflare R2 + CDN (Rilis 2)
+                                         │    └──▶ Foto: folder lokal (Rilis 2)
                                          ▼
-                                       Redis ──▶ Worker ──▶ Email (SMTP)
+                                       Redis ──▶ Worker ──▶ Email (Mailpit)
 
 Login Google (Rilis 2): web/mobile ambil ID token dari Google, API memverifikasinya
 ```
@@ -25,9 +25,9 @@ Rincian ada di tab ERD, API, Auth, Realtime, CDN, Deeplink, dan DevOps. Urutan m
 | Realtime | Socket.IO |
 | Web | Next.js, TypeScript |
 | Mobile | React Native (Expo), TypeScript |
-| File | Cloudflare R2 dengan CDN (Rilis 2) |
-| Deeplink | Android App Links, Expo Router (Rilis 2) |
-| Worker | BullMQ dan Redis, email lewat SMTP |
+| File | Folder lokal, dibuka lewat /uploads (Rilis 2) |
+| Deeplink | Skema {{SLUG}}://, Expo Router (Rilis 2) |
+| Worker | BullMQ dan Redis, email lewat SMTP ke Mailpit |
 | Login sosial | Google (OpenID Connect) (Rilis 2) |
 | Ambil data di web dan mobile | TanStack Query; event realtime memicu ambil ulang daftar |
 | Styling | Web: Tailwind CSS; mobile: StyleSheet bawaan |
@@ -42,7 +42,6 @@ Rincian ada di tab ERD, API, Auth, Realtime, CDN, Deeplink, dan DevOps. Urutan m
   docs/                salinan dokumen ini
   package.json         daftar workspaces
   docker-compose.yml
-  docker-compose.prod.yml
   .env.example
   .nvmrc               versi Node
   .github/             GitHub Actions

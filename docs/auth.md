@@ -34,8 +34,7 @@ Bahasa email mengikuti header `Accept-Language` yang dikirim client (`id` atau `
 
 | Lingkungan | Pengirim email |
 | --- | --- |
-| Ngoding | Mailpit di Docker; email dilihat di `http://localhost:8025` |
-| Produksi | Layanan SMTP |
+| Lokal | Mailpit di Docker; email dilihat di `http://localhost:8025` |
 
 ## Login Google (Rilis 2)
 

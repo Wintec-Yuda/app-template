@@ -1,6 +1,6 @@
 # DevOps
 
-Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo) jalan langsung di Mac.
+Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo) jalan langsung di Mac. Semuanya lokal, tanpa server online.
 
 ## Service
 
@@ -12,7 +12,7 @@ Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo) jala
 | mobile | Expo | bawaan Expo | Tidak |
 | redis | Antrean dan kode verifikasi | 6379 | Ya |
 | worker | Pengirim email, image sama dengan api | tidak ada | Ya |
-| mailpit | Kotak email tiruan, hanya untuk ngoding | 1025, 8025 | Ya |
+| mailpit | Kotak email tiruan; semua email dibaca di localhost:8025 | 1025, 8025 | Ya |
 
 ## Cara menjalankan
 
@@ -31,26 +31,17 @@ Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo) jala
 | WEB\_ORIGIN | `http://localhost:3001` |
 | NEXT\_PUBLIC\_API\_URL | `http://localhost:3000`; ditanam saat web di-build |
 | EXPO\_PUBLIC\_API\_URL | `http://<IP Mac>:3000` agar bisa diakses dari HP |
-| STORAGE\_DRIVER | local saat ngoding, r2 saat produksi |
-| R2\_ACCOUNT\_ID, R2\_ACCESS\_KEY\_ID, R2\_SECRET\_ACCESS\_KEY, R2\_BUCKET | Akses penyimpanan R2 |
-| CDN\_URL | Alamat dasar foto |
-| R2\_BACKUP\_BUCKET | Bucket privat untuk backup database, terpisah dari bucket foto; dipakai sejak Rilis 1 |
+| PHOTO\_URL | Alamat dasar foto: http://\<IP Mac>:3000/uploads |
 | REDIS\_URL | Alamat Redis |
-| SMTP\_HOST, SMTP\_PORT, SMTP\_USER, SMTP\_PASSWORD, MAIL\_FROM | Pengiriman email |
+| SMTP\_HOST, SMTP\_PORT, SMTP\_USER, SMTP\_PASSWORD, MAIL\_FROM | Diarahkan ke Mailpit, port 1025 |
 | GOOGLE\_CLIENT\_ID, NEXT\_PUBLIC\_GOOGLE\_CLIENT\_ID, EXPO\_PUBLIC\_GOOGLE\_CLIENT\_ID | Client ID web dari Google Cloud Console |
 
-## Produksi
+## Cek otomatis
 
 | Bagian | Aturan |
 | --- | --- |
-| Compose | File terpisah `docker-compose.prod.yml`, ditambah Caddy untuk HTTPS, tanpa Mailpit |
-| Port | Hanya Caddy yang terbuka ke internet |
-| Restart | Semua service menyala lagi otomatis (`restart: unless-stopped`) |
-| Deploy | Otomatis (CD) untuk API dan web, dipasang di sesi 7. Push ke `main` dan test lulus, lalu GitHub Actions masuk ke VPS lewat SSH: cadangkan database, `git pull`, `docker compose -f docker-compose.prod.yml up -d --build`, cek `GET /health`. APK tetap dibuat manual. Kerja harian di branch lain, karena masuk ke `main` berarti naik ke produksi |
 | Test otomatis | GitHub Actions menjalankan test saat pull request dan saat masuk ke `main`, bukan tiap push. Tiap bagian (api, web, mobile, shared) hanya dijalankan kalau foldernya berubah, dan cache `npm` dipakai |
-| Backup | Database dicadangkan tiap hari ke bucket R2 terpisah yang privat (di luar server), sejak Rilis 1; cara memulihkan dicoba sekali |
 | Cek kesehatan | API punya `GET /health` (tanpa `/v1`) |
-| Log | Ukuran log Docker dibatasi supaya disk tidak penuh |
 
 ## Aturan
 
@@ -58,6 +49,8 @@ Database, API, dan web dijalankan dengan satu Docker Compose; mobile (Expo) jala
 - API di Compose menunggu db siap, lalu menjalankan `prisma migrate deploy`.
 - Test memakai database terpisah, `{{SLUG}}_test`.
 - `docker compose down -v` menghapus data database.
-- Folder foto lokal disimpan di volume agar tidak hilang.
+- Folder foto disimpan di volume agar tidak hilang, dan tidak di-commit.
 - Build Docker memakai folder utama sebagai context, supaya `packages/shared` ikut terbawa.
 - Node memakai versi LTS yang sama di `.nvmrc`, Dockerfile, dan GitHub Actions.
+- Port db, redis, mailpit, dan web diikat ke 127.0.0.1; hanya API yang bisa dibuka dari HP lewat WiFi.
+- HP dan Mac harus di WiFi yang sama. Kalau IP Mac berubah, ubah EXPO\_PUBLIC\_API\_URL dan PHOTO\_URL.

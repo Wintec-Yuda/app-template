@@ -2,7 +2,7 @@
 
 REST API yang dipakai web dan mobile.
 
-Semua endpoint REST diawali `/v1`, misalnya `/v1/auth/login`. Perubahan yang merusak aplikasi lama dibuat di `/v2`, karena APK lama bisa masih dipakai. Pengecualian: GET /health untuk cek kesehatan server, tanpa awalan.
+Semua endpoint REST diawali `/v1`, misalnya `/v1/auth/login`. Perubahan yang merusak aplikasi lama dibuat di `/v2`, karena aplikasi lama di HP bisa masih dipakai. Pengecualian: GET /health untuk cek kesehatan server, tanpa awalan.
 
 ## Endpoint
 

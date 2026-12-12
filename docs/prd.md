@@ -38,7 +38,7 @@ Satu backend (BE) dipakai oleh web dan mobile.
 | Hapus | 1 | Hapus data | Tombol hapus | Tombol hapus |
 | [ISI: fitur khas app] | [1/2] | | | |
 | Sinkron realtime (opsional) | 1 | Kirim event perubahan | Daftar ikut berubah | Daftar ikut berubah |
-| Lampiran foto (opsional) | 2 | Simpan foto ke CDN | Pilih file | Pilih dari galeri |
+| Lampiran foto (opsional) | 2 | Simpan foto di folder lokal | Pilih file | Pilih dari galeri |
 | Link ke data (opsional) | 2 | Pakai endpoint detail | Salin link | Buka dari link |
 
 ### Tampilan dan bahasa
@@ -76,7 +76,7 @@ Warna tema dan teks terjemahan disiapkan sejak Rilis 1 supaya layar tidak perlu 
 ### Rilis 2
 
 - [ ] Login Google berhasil di web dan mobile.
-- [ ] Foto yang diunggah tampil di web dan mobile lewat CDN.
-- [ ] Link {{data}} membuka aplikasi Android, atau web kalau aplikasi tidak terpasang.
+- [ ] Foto yang diunggah tampil di web dan mobile.
+- [ ] Link {{SLUG}}:// membuka detail {{data}} di aplikasi Android.
 - [ ] Mode gelap bisa dipilih di web dan mobile, dan semua layar tetap terbaca.
 - [ ] Aplikasi bisa dipakai dalam bahasa Indonesia dan Inggris, termasuk email kode.

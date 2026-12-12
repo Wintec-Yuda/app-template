@@ -15,9 +15,13 @@ Sesi berikutnya: **1**
 ## Rilis 2
 
 - [ ] 8. Login Google
-- [ ] 9. Foto dan CDN
+- [ ] 9. Foto
 - [ ] 10. Deeplink
 - [ ] 11. Mode gelap dan dua bahasa, lalu Rilis 2
+
+## Tambahan (hanya kalau diminta)
+
+- [ ] 12. Online: VPS, domain, HTTPS, SMTP, CDN, backup, CD, APK, App Links (`docs/online.md`)
 
 ## Catatan antar sesi
 

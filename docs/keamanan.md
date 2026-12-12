@@ -19,11 +19,9 @@ Semua aturan di PRD wajib dicek di BE, bukan hanya di web atau mobile.
 | Foto dibuka orang lain | Nama file acak; URL hanya diberikan kepada pemilik {{data}} |
 | Kode verifikasi ditebak | Maksimal 5 kali salah, berlaku 10 menit, disimpan sebagai hash |
 | Token Google palsu | API memverifikasi tanda tangan, audience, dan masa berlaku dengan google-auth-library |
-| Batas percobaan mengenai semua orang | Di belakang Caddy, aktifkan trust proxy hanya untuk Caddy, supaya API membaca IP asli user |
-| Database dan Redis dibuka orang luar | Di produksi portnya tidak dibuka ke internet, Redis memakai password, dan Mailpit tidak dijalankan |
+| Database dan Redis dibuka orang luar | Port database, Redis, dan Mailpit hanya diikat ke 127.0.0.1 |
 | Kode atau token tertinggal | Pekerjaan email yang selesai atau gagal total dihapus dari antrean; kode dan token tidak ditulis di log |
 | Request terlalu besar | Body JSON maksimal 100 KB; upload foto maksimal 2 MB |
 | Library bermasalah | Jalankan npm audit sebelum tiap rilis |
-| Kunci deploy bocor | SSH key dan user server khusus deploy; kunci disimpan di GitHub Secrets; deploy hanya dari branch main |
 
-Saat online, web dan API harus berada di domain induk yang sama (misalnya `app.{{DOMAIN}}` dan `api.{{DOMAIN}}`) agar cookie terkirim. Cookie juga diberi atribut Secure, sehingga hanya dikirim lewat HTTPS.
+Web dibuka lewat `localhost`, bukan IP, supaya cookie terkirim ke API; di `http` lokal cookie tidak diberi atribut Secure. HP mengakses API tanpa HTTPS, jadi jalankan hanya di WiFi sendiri.
