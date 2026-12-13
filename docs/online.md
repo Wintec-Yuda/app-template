@@ -1,6 +1,6 @@
 # Online (sesi 12, tambahan)
 
-Semua app dibuat **lokal** dulu dan sudah lengkap sebagai portfolio. Dokumen ini dipakai **hanya** kalau user meminta app dibuat online, setelah Rilis 2 selesai. Sesi 12 mengubah yang lokal jadi online tanpa mengubah fitur; dokumen lain (arsitektur, devops, auth, keamanan, rilis, cdn, deeplink, prd) diperbarui di sesi itu mengikuti isi di bawah.
+Semua app dibuat **lokal** dulu dan sudah lengkap sebagai portfolio. Dokumen ini dipakai **hanya** kalau user meminta app dibuat online, setelah Rilis 2 selesai. Sesi 12 mengubah yang lokal jadi online tanpa mengubah fitur; dokumen lain (arsitektur, devops, auth, keamanan, cdn, deeplink, prd) diperbarui di sesi itu mengikuti isi di bawah.
 
 Isi `{{DOMAIN}}` (domain induk, misalnya contoh.com) di sini dan di dokumen yang diperbarui sebelum mulai.
 

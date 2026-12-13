@@ -228,7 +228,3 @@ Tidak ada mockup gambar. Layar dirancang dan dibuat langsung oleh model dengan s
 - Layar akun: kartu 400 px di tengah (web) atau satu kolom (mobile), logo, judul Display, subjudul, form, tombol utama selebar form, tautan di bawah. Kode 6 angka memakai satu kotak "Input kode".
 - Layar data: daftar berkelompok dengan baris 64 px; web memakai sidebar, daftar, dan detail dua kolom; mobile memakai layar terpisah dengan tombol Tambah melayang.
 - Sebelum commit, jalankan design-critique dan accessibility-review pada tampilan hasilnya (screenshot web 1280 dan 390 px; mobile di simulator atau HP), lalu perbaiki yang tidak sesuai aturan di dokumen ini.
-
-## Kenapa gaya ini
-
-Dipilih dari dua arah yang dibandingkan: A (Plus Jakarta Sans, indigo, kartu terpisah berbayangan, longgar) dan B (Inter, teal, daftar datar berpemisah garis, rapat). B menang karena hierarkinya lebih mudah dipindai, cocok untuk data apa saja (catatan, tugas, transaksi, kontak), mengisi web lebar tanpa ruang kosong, semua kontrasnya lulus AA, dan datar sehingga mudah sama di web dan mobile. Gaya A tidak dipakai.

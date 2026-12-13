@@ -31,7 +31,7 @@ Periksa PRD, UI/UX, ERD, dan API. Pastikan tidak ada lagi `{{` atau `[ISI`, kecu
 
 ## 4. Mulai coding
 
-Semua sesi coding memakai Sonnet. Plugin tiap sesi ada di tabel "Model dan plugin per sesi" di `docs/rencana-sesi.md`. Pakai Opus hanya kalau sebuah masalah macet, dan ganti model hanya di batas sesi. Kirim:
+Pakai Sonnet (aturan lengkapnya di `CLAUDE.md`), lalu kirim:
 
 ```
 Kerjakan sesi 1 di Rencana Sesi. Baca PROGRESS.md dulu, lalu dokumen di kolom Baca.
@@ -72,8 +72,8 @@ Kerjakan sesi 12 (online) di Rencana Sesi. Domainnya [domain]. Baca PROGRESS.md 
 
 | Jenis | File |
 | --- | --- |
-| Selalu sama | auth, keamanan, devops, testing, rilis, arsitektur, online |
+| Selalu sama | auth, keamanan, devops, testing, arsitektur, online |
 | Diisi per app | prd, ui-ux, erd, api, rencana-sesi |
 | Opsional | realtime, cdn, deeplink |
 
-Kalau modul opsional tidak dipakai, hapus filenya dan juga barisnya di PRD, UI/UX, API, ERD, Arsitektur, Keamanan, DevOps, Testing, Rilis, Rencana Sesi, dan PROGRESS.md.
+Kalau modul opsional tidak dipakai, hapus filenya dan juga barisnya di PRD, UI/UX, API, ERD, Arsitektur, Keamanan, DevOps, Testing, Rencana Sesi, dan PROGRESS.md.

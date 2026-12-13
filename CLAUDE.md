@@ -5,10 +5,10 @@
 ## Wajib sebelum coding
 
 - Semua sesi coding (1-12) memakai **Sonnet**. Satu-satunya sesi yang memakai **Opus** adalah sesi mengisi dokumen (sebelum sesi 1, lihat `PANDUAN.md`), selain untuk masalah yang macet. Haiku tidak dipakai.
-- Plugin **Design**, **Security Guidance**, dan **Engineering** terpasang, tetapi hanya dipanggil di sesi yang tercantum di tabel "Model dan plugin per sesi" di `docs/rencana-sesi.md`.
+- Plugin **Design**, **Security Guidance**, dan **Engineering** terpasang, tetapi hanya dipanggil di sesi yang tercantum di tabel "Plugin per sesi" di `docs/rencana-sesi.md`.
 - Model tidak diganti di tengah sesi. Kalau macet (gagal dua kali di masalah yang sama), catat di `PROGRESS.md`, lalu minta user membuka sesi baru dengan Opus untuk masalah itu saja.
 
-Di awal setiap sesi coding, cek plugin. Kalau ada plugin yang kurang atau tidak bisa dipastikan, berhenti, sebutkan apa yang kurang, dan jangan menulis kode sampai user membereskannya. Sesi yang berjalan di Opus boleh dilanjutkan, tetapi beri tahu user bahwa itu lebih boros kuota.
+Di awal setiap sesi coding, cek plugin. Kalau ada yang kurang atau sesinya berjalan di Opus (lebih boros kuota), beri tahu user, lalu lanjutkan.
 
 ## Awal setiap sesi
 

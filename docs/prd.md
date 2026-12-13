@@ -64,6 +64,8 @@ Warna tema dan teks terjemahan disiapkan sejak Rilis 1 supaya layar tidak perlu 
 
 ## 4. Kapan selesai
 
+Semua jalan di Mac, tanpa layanan berbayar. Hasilnya ditunjukkan lewat repo GitHub publik dengan README dan video demo. Nomor versi dinaikkan setiap rilis.
+
 ### Rilis 1
 
 - [ ] User bisa register, login, dan logout di web.
@@ -72,6 +74,11 @@ Warna tema dan teks terjemahan disiapkan sejak Rilis 1 supaya layar tidak perlu 
 - [ ] Tambah, ubah, dan hapus {{data}} berjalan di web.
 - [ ] [ISI: hasil yang bisa dicek untuk fitur khas app]
 - [ ] User tidak bisa membuka data milik user lain.
+- [ ] Semua test lulus.
+- [ ] `.env` tidak ada di repo maupun riwayat commit; `.env.example` lengkap tanpa nilai rahasia.
+- [ ] Dari clone baru, isi `.env`, lalu `docker compose up --build` langsung jalan.
+- [ ] `npm audit` sudah dijalankan dan hasilnya ditangani.
+- [ ] README berisi screenshot, diagram arsitektur, badge CI, cara menjalankan, dan link video demo web.
 
 ### Rilis 2
 
@@ -81,3 +88,6 @@ Warna tema dan teks terjemahan disiapkan sejak Rilis 1 supaya layar tidak perlu 
 - [ ] Link {{SLUG}}:// membuka detail {{data}} di aplikasi Android.
 - [ ] Mode gelap bisa dipilih di web dan mobile, dan semua layar tetap terbaca.
 - [ ] Aplikasi bisa dipakai dalam bahasa Indonesia dan Inggris, termasuk email kode.
+- [ ] Semua yang di Rilis 1 dicek lagi.
+- [ ] `http://localhost:3001` dan sidik jari SHA-1 kunci development build terdaftar di Google Cloud Console.
+- [ ] README dan video demo sudah diperbarui: web dan HP berdampingan (Android lewat development build, iOS dari simulator), dan realtime kalau dipakai.

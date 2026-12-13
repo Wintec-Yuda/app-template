@@ -4,7 +4,7 @@
 
 Link `{{SLUG}}://{{model}}/<id>` membuka detail {{data}} di aplikasi Android.
 
-Fitur ini dikerjakan di **Rilis 2**. Nama paket Android `{{PAKET_ANDROID}}` sudah dipakai sejak sesi mobile pertama (Rilis 1), dan tidak diganti.
+Fitur ini dikerjakan di **Rilis 2**. Nama paket Android `{{PAKET_ANDROID}}` sudah dipakai sejak sesi mobile pertama (sesi 7, Rilis 2), dan tidak diganti.
 
 ## Perilaku
 

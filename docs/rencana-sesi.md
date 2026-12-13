@@ -4,12 +4,9 @@ Semua app dibuat **lokal** dulu (jalan di komputer sendiri, tanpa layanan berbay
 
 Satu sesi untuk satu target yang hasilnya bisa dites. Sesi yang berurutan dan kecil boleh dikerjakan dalam satu percakapan (lihat "Sesi berurutan"), supaya konteks tidak dimuat ulang.
 
-## Sebelum mulai
+## Plugin per sesi
 
-Semua sesi coding memakai **Sonnet**, supaya kuota hemat. Opus hanya dipakai untuk sesi mengisi dokumen (sebelum sesi 1) dan kalau macet. Di awal sesi, AI mengecek plugin sesuai tabel di bawah. Kalau ada yang kurang, AI berhenti dan memberi tahu, tanpa menulis kode.
-
-- Model tidak diganti di tengah sesi. Kalau macet (gagal dua kali di masalah yang sama), catat di `PROGRESS.md`, lalu buka sesi baru dengan Opus untuk masalah itu saja, lalu kembali ke Sonnet.
-- Ketiga plugin tetap terpasang, tetapi hanya dipanggil di sesi yang tercantum di tabel. Tanda `-` berarti tidak ada plugin: cukup ikuti dokumen di kolom Baca. Engineering juga boleh dipanggil kapan saja untuk debug atau code review kalau user meminta.
+Aturan model dan plugin ada di `CLAUDE.md`. Tanda `-` berarti tidak ada plugin: cukup ikuti dokumen di kolom Baca. Engineering juga boleh dipanggil kapan saja untuk debug atau code review kalau user meminta.
 
 | Plugin | Dipakai untuk |
 | --- | --- |
@@ -17,24 +14,22 @@ Semua sesi coding memakai **Sonnet**, supaya kuota hemat. Opus hanya dipakai unt
 | Security Guidance | Memeriksa keamanan kode |
 | Engineering | Keputusan arsitektur, strategi testing, code review, dan debug |
 
-## Model dan plugin per sesi
+Sesi mengisi dokumen (sebelum sesi 1) memakai **Opus** dengan plugin Design dan Engineering; tidak ada kode ditulis di sesi ini.
 
-Sesi mengisi dokumen (sebelum sesi 1) memakai **Opus** dengan plugin Design dan Engineering; tidak ada kode ditulis di sesi ini. Di sesi ini gaya tidak dicari lagi dan tidak ada mockup: cukup mengikuti `docs/ui-ux.md`.
-
-| Sesi | Model | Plugin |
-| --- | --- | --- |
-| 1 | Sonnet | Security Guidance, Engineering |
-| 2 | Sonnet | Security Guidance |
-| 3 | Sonnet | - |
-| 4 | Sonnet | Design |
-| 5 | Sonnet | Engineering |
-| 6 | Sonnet | - |
-| 7 | Sonnet | Design |
-| 8 | Sonnet | Security Guidance |
-| 9 | Sonnet | Security Guidance |
-| 10 | Sonnet | - |
-| 11 | Sonnet | Design, Engineering |
-| 12 (online, nanti) | Sonnet | Security Guidance, Engineering |
+| Sesi | Plugin |
+| --- | --- |
+| 1 | Security Guidance, Engineering |
+| 2 | Security Guidance |
+| 3 | - |
+| 4 | Design |
+| 5 | Engineering |
+| 6 | - |
+| 7 | Design |
+| 8 | Security Guidance |
+| 9 | Security Guidance |
+| 10 | - |
+| 11 | Design, Engineering |
+| 12 (online, nanti) | Security Guidance, Engineering |
 
 ## Aturan tampilan (sesi 4 dan 7)
 
@@ -59,9 +54,9 @@ Sesi dengan implementasi yang sama digabung jadi satu (misalnya Login Google di 
 | --- | --- | --- | --- |
 | 1 | Setup repo, Docker, Prisma, GitHub Actions, keamanan dasar, dan /health | Semua service jalan, test lulus di Actions | Arsitektur, DevOps, ERD, Keamanan |
 | 2 | BE: auth lengkap (register, verifikasi email, Redis, worker, login, token, refresh token, logout, lupa password) | Test auth lulus, kode masuk di Mailpit | Auth, API, Keamanan, Testing |
-| 3 | BE: CRUD {{data}} | Test {{data}}, validasi, dan hak akses lulus | ERD, API, Keamanan, Testing |
+| 3 | BE: CRUD {{data}} | Test {{data}}, validasi, dan hak akses lulus | PRD, ERD, API, Keamanan, Testing |
 | 4 | Web: akun dan {{data}}; logika (klien API, hook data, form) ditaruh di `packages/shared`; warna tema dan teks terjemahan disiapkan | Bisa daftar sampai masuk, ganti password, dan kelola {{data}}; test komponen dan E2E web lulus; screenshot web (lebar 1280 dan 390 px) sudah diperiksa terhadap `ui-ux.md` dan design-critique, dan yang menyimpang diperbaiki | UI/UX, Auth, API, Testing |
-| 5 | Rilis 1: jalankan semua di Docker, README, dan video demo web | Daftar cek Rilis 1 di tab Rilis terpenuhi | Rilis, DevOps, Testing |
+| 5 | Rilis 1: jalankan semua di Docker, README, dan video demo web | Daftar cek Rilis 1 di PRD terpenuhi | PRD, DevOps, Testing |
 
 ### Rilis 2
 
@@ -74,8 +69,8 @@ Rilis 2 dimulai dengan realtime (sesi 6, opsional) dan mobile (sesi 7), lalu fit
 | 8 | Login Google: BE, web, mobile | Test login Google lulus di ketiganya | Auth, API, UI/UX, Testing |
 | 9 | Foto: BE, web, mobile (opsional) | Test upload lulus, foto tampil di web dan mobile | CDN, API, UI/UX, Keamanan, Testing |
 | 10 | Deeplink: detail di web dan mobile (opsional) | Link {{SLUG}}:// membuka data yang benar | Deeplink, UI/UX, Testing |
-| 11 | Mode gelap dan dua bahasa: web, mobile, dan email; lalu Rilis 2: cek ulang, README, dan video demo baru | Semua layar benar di kedua tema dan kedua bahasa, dan daftar cek Rilis 2 di tab Rilis terpenuhi | UI/UX, Auth, Rilis, DevOps, Testing |
-| 12 | Online (tambahan, hanya kalau mau): VPS, domain, HTTPS, SMTP, foto ke CDN, backup, CD, APK, halaman download, dan App Links | Daftar cek online di tab Rilis terpenuhi | Online, Rilis, DevOps, Keamanan, CDN, Deeplink, Auth, Testing |
+| 11 | Mode gelap dan dua bahasa: web, mobile, dan email; lalu Rilis 2: cek ulang, README, dan video demo baru | Semua layar benar di kedua tema dan kedua bahasa, dan daftar cek Rilis 2 di PRD terpenuhi | UI/UX, Auth, PRD, DevOps, Testing |
+| 12 | Online (tambahan, hanya kalau mau): VPS, domain, HTTPS, SMTP, foto ke CDN, backup, CD, APK, halaman download, dan App Links | Daftar cek online di `online.md` terpenuhi | Online, DevOps, Keamanan, CDN, Deeplink, Auth, Testing |
 
 ## Kalimat pembuka sesi
 
@@ -87,21 +82,8 @@ Kerjakan sesi 1 di Rencana Sesi. Baca PROGRESS.md dulu, lalu dokumen di kolom Ba
 
 ## Sesi berurutan
 
-Beberapa sesi boleh dikerjakan dalam satu percakapan kalau semuanya terpenuhi:
-
-- Sesinya berurutan dan saling bergantung, dan semuanya berlabel Sonnet.
-- Tiap sesi tetap selesai penuh sebelum yang berikutnya: test lulus, `PROGRESS.md` diperbarui, lalu commit.
-- Berhenti dan buka sesi baru kalau percakapan sudah panjang, atau ada masalah yang macet.
-
-Pasangan yang cocok: 2 dan 3 (BE), 8 sampai 10 (Rilis 2 yang opsional). Sesi 1, 7, 11, dan 12 dikerjakan sendiri-sendiri karena besar atau berisiko.
-
-Kalimat pembuka:
+Pasangan yang cocok dikerjakan dalam satu percakapan: 2 dan 3 (BE), 8 sampai 10 (Rilis 2 yang opsional). Sesi 1, 7, 11, dan 12 dikerjakan sendiri-sendiri karena besar atau berisiko.
 
 ```
 Kerjakan sesi 2 dan 3 berurutan di Rencana Sesi. Baca PROGRESS.md dulu, lalu dokumen di kolom Baca tiap sesi.
 ```
-
-## Di setiap sesi
-
-- Awal: baca PROGRESS.md dan dokumen yang terkait target.
-- Akhir: test bagian yang dikerjakan lulus di komputer sendiri, PROGRESS.md diperbarui, lalu commit. Tidak perlu menunggu GitHub Actions di tiap sesi.
