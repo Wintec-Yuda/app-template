@@ -1,8 +1,6 @@
 # API
 
-REST API yang dipakai web (Rilis 1) dan mobile (Rilis 2). Bagian yang menyebut mobile baru dipakai di sesi 7.
-
-Semua endpoint REST diawali `/v1`, misalnya `/v1/auth/login`. Perubahan yang merusak aplikasi lama dibuat di `/v2`, karena aplikasi lama di HP bisa masih dipakai. Pengecualian: GET /health untuk cek kesehatan server, tanpa awalan.
+Route handler Next.js, dipakai oleh halaman di app yang sama. Semua endpoint diawali `/api`, misalnya `/api/auth/login`.
 
 ## Endpoint
 
@@ -16,17 +14,18 @@ Semua endpoint REST diawali `/v1`, misalnya `/v1/auth/login`. Perubahan yang mer
 | PATCH | /{{model}}/:id | [ISI] | Ya |
 | DELETE | /{{model}}/:id | tidak ada | Ya |
 | GET | /{{model}}/:id | tidak ada | Ya |
-| PUT | /{{model}}/:id/photo (Rilis 2) | photo (multipart) | Ya |
-| DELETE | /{{model}}/:id/photo (Rilis 2) | tidak ada | Ya |
+| PUT | /{{model}}/:id/photo (kalau ada foto) | photo (multipart) | Ya |
+| DELETE | /{{model}}/:id/photo (kalau ada foto) | tidak ada | Ya |
 | POST | /auth/verify-email | email, code, password | Tidak |
 | POST | /auth/resend-code | email | Tidak |
-| POST | /auth/google (Rilis 2) | idToken | Tidak |
-| POST | /auth/refresh | mobile: refreshToken | Refresh token |
+| POST | /auth/google (kalau ada) | idToken | Tidak |
+| POST | /auth/refresh | tidak ada | Refresh token |
 | POST | /auth/forgot-password | email | Tidak |
 | POST | /auth/verify-reset-code | email, code | Tidak |
 | POST | /auth/reset-password | resetToken, newPassword | Tidak |
+| GET | /health | tidak ada | Tidak |
 
-Login web menyimpan token di cookie httpOnly. Mobile mengirim header `X-Client: mobile` dan menerima kedua token di body. Logout mencabut refresh token (mobile mengirimnya di body) dan menghapus cookie web.
+Login menyimpan access token dan refresh token di cookie httpOnly. Logout mencabut refresh token dan menghapus cookie.
 
 ## Aturan input
 
@@ -40,8 +39,7 @@ Login web menyimpan token di cookie httpOnly. Mobile mengirim header `X-Client: 
 | Endpoint | Status | Isi |
 | --- | --- | --- |
 | POST /auth/register | 201 | `{ id, email }` |
-| POST /auth/login (web) | 200 | `{ user: { id, email } }` dan cookie |
-| POST /auth/login (mobile) | 200 | `{ accessToken, refreshToken, user: { id, email } }` |
+| POST /auth/login | 200 | `{ user: { id, email } }` dan cookie |
 | POST /auth/logout | 204 | kosong |
 | GET /{{model}} | 200 | daftar {{data}}: [ISI: urutan] |
 | POST /{{model}} | 201 | satu {{data}} |
@@ -50,10 +48,10 @@ Login web menyimpan token di cookie httpOnly. Mobile mengirim header `X-Client: 
 | GET /{{model}}/:id | 200 | satu {{data}} |
 | PUT /{{model}}/:id/photo | 200 | satu {{data}} |
 | DELETE /{{model}}/:id/photo | 200 | satu {{data}} |
-| POST /auth/verify-email | 200 | sama seperti login, web atau mobile |
+| POST /auth/verify-email | 200 | sama seperti login |
 | POST /auth/resend-code | 204 | kosong, juga untuk email yang tidak terdaftar |
-| POST /auth/google | 200 | sama seperti login, web atau mobile |
-| POST /auth/refresh | 200 | mobile: { accessToken, refreshToken }; web: cookie baru |
+| POST /auth/google | 200 | sama seperti login |
+| POST /auth/refresh | 200 | cookie baru |
 | POST /auth/forgot-password | 204 | kosong |
 | POST /auth/verify-reset-code | 200 | { resetToken } |
 | POST /auth/reset-password | 204 | kosong |
@@ -71,7 +69,7 @@ Bentuk satu {{data}} (tanggal dalam format ISO 8601):
 
 ## Format error
 
-Semua error memakai bentuk bawaan NestJS ditambah code, yang diterjemahkan oleh client. `message` berupa teks, atau daftar teks untuk error validasi.
+Semua error memakai bentuk yang sama. `message` berupa teks, atau daftar teks untuk error validasi.
 
 ```json
 { "statusCode": 409, "code": "EMAIL_TAKEN", "message": "Email already registered", "error": "Conflict" }
@@ -81,7 +79,7 @@ Semua error memakai bentuk bawaan NestJS ditambah code, yang diterjemahkan oleh 
 | --- | --- | --- |
 | `VALIDATION_ERROR` | 400 | Input tidak valid |
 | `INVALID_CODE` | 400 | Kode atau `resetToken` salah atau kedaluwarsa |
-| `INVALID_FILE` | 400 | File foto tidak diterima (Rilis 2) |
+| `INVALID_FILE` | 400 | File foto tidak diterima |
 | `INVALID_CREDENTIALS` | 401 | Email atau password salah |
 | `UNAUTHORIZED` | 401 | Token tidak ada atau habis |
 | `EMAIL_NOT_VERIFIED` | 403 | Login dengan email yang belum diverifikasi |

@@ -17,7 +17,7 @@ Buka sesi di folder app baru dengan model **Opus** (hanya untuk mengisi dokumen;
 Nama app: [nama app]
 Folder ini: ~/PROJECTS/app-[nama app]. Slug: nama folder tanpa strip (app-todo jadi apptodo).
 
-Baca CLAUDE.md dan PANDUAN.md, lalu isi semua {{...}} dan [ISI] di docs/, README.md, CLAUDE.md, dan PROGRESS.md untuk app ini. Tentukan sendiri paket Android, data utama, fitur, modul opsional, dan pecahan sesi di rencana-sesi.md. Biarkan {{DOMAIN}} di docs/online.md, dan jangan ubah docs/ui-ux.md.
+Baca CLAUDE.md dan PANDUAN.md, lalu isi semua {{...}} dan [ISI] di docs/, README.md, CLAUDE.md, dan PROGRESS.md untuk app ini. Tentukan sendiri data utama, fitur, dan pecahan sesi di rencana-sesi.md. Jangan ubah docs/ui-ux.md.
 Jangan coding dan jangan commit. Kalau ada yang benar-benar tidak bisa kamu putuskan sendiri, tanya sekali saja. Di akhir, cek dengan grep bahwa tidak ada {{ atau [ISI yang tersisa, lalu rangkum keputusan dan asumsimu.
 ```
 
@@ -27,7 +27,7 @@ Gaya UI/UX **tidak diubah per app**. Kalau ada yang perlu diubah (misalnya warna
 
 ## 3. Baca hasilnya
 
-Periksa PRD, UI/UX, ERD, dan API. Pastikan tidak ada lagi `{{` atau `[ISI`, kecuali `{{DOMAIN}}` di `docs/online.md` (diisi nanti, kalau mau online).
+Periksa PRD, UI/UX, ERD, dan API. Pastikan tidak ada lagi `{{` atau `[ISI`.
 
 ## 4. Mulai coding
 
@@ -39,7 +39,7 @@ Kerjakan sesi 1 di Rencana Sesi. Baca PROGRESS.md dulu, lalu dokumen di kolom Ba
 
 ## 5. Kembalikan temuan ke template
 
-Selesai satu rilis, buka sesi di `~/PROJECTS`, lalu kirim (ganti nama foldernya):
+Setelah app online, buka sesi di `~/PROJECTS`, lalu kirim (ganti nama foldernya):
 
 ```
 Baca "Usulan untuk template" di app-[nama app]/PROGRESS.md. Tampilkan dulu usulannya.
@@ -51,29 +51,18 @@ Yang aku setujui, masukkan ke app-template (docs/ kalau terdampak). Jangan bawa 
 | Isian | Arti | Contoh |
 | --- | --- | --- |
 | `{{NAMA_APP}}` | Nama app | Todo List |
-| `{{SLUG}}` | Nama folder dan skema link, huruf kecil tanpa spasi | apptodo |
-| `{{PAKET_ANDROID}}` | Nama paket Android, dipakai mulai sesi 7 (Rilis 2), tidak bisa diganti setelah APK dibagikan | com.yuda.apptodo |
-| `{{DOMAIN}}` | Domain induk; hanya muncul di `docs/online.md`, diisi kalau mau online (sesi 12) | contoh.com |
+| `{{SLUG}}` | Nama folder, huruf kecil tanpa spasi | apptodo |
 | `{{data}}` / `{{Data}}` | Benda utama yang dikelola | tugas / Tugas |
 | `{{model}}` | Nama tabel dan endpoint (bahasa Inggris, jamak) | tasks |
 | `{{MODEL}}` | Awalan kode error (tunggal, huruf besar) | TASK |
 
 App dengan lebih dari satu data utama: ulangi bagian `{{data}}` di PRD, ERD, API, dan Rencana Sesi.
 
-## Mau online?
-
-Semua app dibuat lokal dulu (jalan di komputer sendiri, tanpa layanan berbayar), sudah lengkap sebagai portfolio. Kalau nanti mau online (VPS, domain, HTTPS, APK), selesaikan Rilis 2 dulu, lalu kirim:
-
-```
-Kerjakan sesi 12 (online) di Rencana Sesi. Domainnya [domain]. Baca PROGRESS.md dulu, lalu docs/online.md dan dokumen di kolom Baca.
-```
-
 ## Isi dokumen
 
 | Jenis | File |
 | --- | --- |
-| Selalu sama | auth, keamanan, devops, testing, arsitektur, online |
+| Selalu sama | auth, keamanan, testing, arsitektur |
 | Diisi per app | prd, ui-ux, erd, api, rencana-sesi |
-| Opsional | realtime, cdn, deeplink |
 
-Kalau modul opsional tidak dipakai, hapus filenya dan juga barisnya di PRD, UI/UX, API, ERD, Arsitektur, Keamanan, DevOps, Testing, Rencana Sesi, dan PROGRESS.md.
+Kalau fitur opsional (Login Google, foto, mode gelap) tidak akan dipakai, hapus barisnya di PRD, UI/UX, API, ERD, Rencana Sesi, dan PROGRESS.md.

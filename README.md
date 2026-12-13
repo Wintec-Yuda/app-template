@@ -1,19 +1,14 @@
 # {{SLUG}}
 
-[ISI: satu kalimat tentang app]. API (NestJS + Prisma + PostgreSQL), web (Next.js); mobile (Expo) menyusul di Rilis 2. Realtime (Socket.IO) menyusul di Rilis 2.
+[ISI: satu kalimat tentang app]. Dibuat dengan Next.js, Prisma, dan PostgreSQL (Neon), di-deploy ke Vercel.
 
 ## Alat yang dibutuhkan
 
-| Alat | Dipakai mulai | Cara pasang |
-| --- | --- | --- |
-| Git | Sesi 1 | Homebrew atau bawaan Xcode Command Line Tools |
-| Node (versi di `.nvmrc`) | Sesi 1 | nvm atau Homebrew |
-| Docker Desktop | Sesi 1 | Unduh dari docker.com, buka sekali dan setujui izinnya |
-| Expo Go di HP Android | Sesi 7 (Rilis 2) | Play Store |
-| Android Studio | Sesi 8 (Rilis 2) | Unduh dari developer.android.com |
-| Xcode (opsional, untuk iOS) | Saat rilis | App Store |
-
-PostgreSQL, Redis, dan Mailpit tidak perlu dipasang, karena jalan di dalam Docker.
+| Alat | Cara pasang |
+| --- | --- |
+| Git | Homebrew atau bawaan Xcode Command Line Tools |
+| Node (versi di `.nvmrc`) | nvm atau Homebrew |
+| Akun Neon | neon.com, buat project dengan branch `dev` dan `test` |
 
 ## Cara menjalankan
 
@@ -24,35 +19,21 @@ Pertama kali:
 ```
 cp .env.example .env      # lalu isi nilainya
 npm install
+npx prisma migrate dev
 ```
 
-Semua sekaligus:
+Sehari-hari:
 
 ```
-docker compose up --build
+npm run dev
 ```
 
 | Bagian | Alamat |
 | --- | --- |
-| Web | http://localhost:3001 |
-| Cek API | http://localhost:3000/health |
-| Kotak email | http://localhost:8025 |
+| App | http://localhost:3000 |
+| Cek API | http://localhost:3000/api/health |
 
-Saat ngoding (tiap perintah `npm` di terminal sendiri):
-
-```
-docker compose up -d db redis mailpit
-cd apps/api && npx prisma migrate dev
-cd apps/api && npm run start:dev
-cd apps/api && npm run start:worker
-cd apps/web && npm run dev
-```
-
-Mobile (mulai Rilis 2, sesi 7; HP dan Mac di WiFi yang sama; isi `EXPO_PUBLIC_API_URL` dengan IP Mac):
-
-```
-cd apps/mobile && npx expo start
-```
+Kalau SMTP kosong, email (termasuk kode verifikasi) ada di folder `.mail/`.
 
 ## Dokumen
 

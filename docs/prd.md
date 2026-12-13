@@ -12,43 +12,33 @@
 
 ## 3. Apa
 
-Satu backend (BE) dipakai oleh web dan mobile.
-
-**Rilis 1** adalah inti dan hanya BE dan web. **Rilis 2** menyusul setelah Rilis 1 jalan dan memuat mobile (semua kolom Mobile di tabel di bawah dikerjakan di Rilis 2) serta fitur bertanda 2.
+App web. **Inti** dibuat dulu (sesi 1-5) sampai online. **Opsional** (sesi 6-8) menyusul kalau mau.
 
 ### Akun
 
-| Fitur | Rilis | BE (API) | Web | Mobile |
-| --- | --- | --- | --- | --- |
-| Register | 1 | Buat akun | Form daftar | Layar daftar |
-| Verifikasi email | 1 | Kirim dan cek kode | Form kode | Layar kode |
-| Login | 1 | Cek akun, beri token | Form login | Layar login |
-| Lupa password | 1 | Kirim dan cek kode, ganti password | Form email, kode, password baru | Layar email, kode, password baru |
-| Logout | 1 | Cabut refresh token | Tombol logout, hapus cookie | Tombol logout, hapus token |
-| Login dengan Google | 2 | Verifikasi token Google | Tombol Google | Tombol Google |
+| Fitur | Bagian | API | Halaman |
+| --- | --- | --- | --- |
+| Register | Inti | Buat akun | Form daftar |
+| Verifikasi email | Inti | Kirim dan cek kode | Form kode |
+| Login | Inti | Cek akun, beri token | Form login |
+| Lupa password | Inti | Kirim dan cek kode, ganti password | Form email, kode, password baru |
+| Logout | Inti | Cabut refresh token | Tombol logout |
+| Login dengan Google | Opsional | Verifikasi token Google | Tombol Google |
 
 ### {{Data}}
 
-| Fitur | Rilis | BE (API) | Web | Mobile |
-| --- | --- | --- | --- | --- |
-| Lihat daftar | 1 | Kirim data milik user | Halaman daftar | Layar daftar |
-| Detail | 1 | Kirim satu data | Halaman detail | Layar detail |
-| Tambah | 1 | Validasi dan simpan | Form tambah | Layar tambah |
-| Ubah | 1 | Perbarui data | Tombol ubah | Layar ubah |
-| Hapus | 1 | Hapus data | Tombol hapus | Tombol hapus |
-| [ISI: fitur khas app] | [1/2] | | | |
-| Sinkron realtime (opsional) | 2 | Kirim event perubahan | Daftar ikut berubah | Daftar ikut berubah |
-| Lampiran foto (opsional) | 2 | Simpan foto di folder lokal | Pilih file | Pilih dari galeri |
-| Link ke data (opsional) | 2 | Pakai endpoint detail | Salin link | Buka dari link |
+| Fitur | Bagian | API | Halaman |
+| --- | --- | --- | --- |
+| Lihat daftar | Inti | Kirim data milik user | Halaman daftar |
+| Detail | Inti | Kirim satu data | Halaman detail |
+| Tambah | Inti | Validasi dan simpan | Form tambah |
+| Ubah | Inti | Perbarui data | Tombol ubah |
+| Hapus | Inti | Hapus data | Tombol hapus |
+| [ISI: fitur khas app] | [Inti/Opsional] | | |
+| Lampiran foto | Opsional | Simpan foto di Vercel Blob | Pilih file |
+| Mode gelap | Opsional | tidak ada | Pilihan tema |
 
-### Tampilan dan bahasa
-
-| Fitur | Rilis | BE (API) | Web | Mobile |
-| --- | --- | --- | --- | --- |
-| Mode gelap | 2 | tidak ada | Pilihan tema | Pilihan tema |
-| Bahasa Indonesia dan Inggris | 2 | Email sesuai bahasa | Pilihan bahasa | Pilihan bahasa |
-
-Warna tema dan teks terjemahan disiapkan sejak Rilis 1 supaya layar tidak perlu dibongkar lagi di Rilis 2.
+Warna selalu dipakai lewat token, supaya mode gelap bisa ditambah tanpa membongkar halaman.
 
 ### Aturan
 
@@ -58,36 +48,30 @@ Warna tema dan teks terjemahan disiapkan sejak Rilis 1 supaya layar tidak perlu 
 - User hanya bisa melihat dan mengubah datanya sendiri. [ISI: ubah kalau ada role lain]
 - Akun email harus diverifikasi dengan kode sebelum bisa login.
 - Login Google dan email yang sama membuka akun dan data yang sama.
-- Login bertahan 7 hari sejak aplikasi terakhir dipakai.
+- Login bertahan 7 hari sejak app terakhir dipakai.
+- Foto (kalau ada): satu per {{data}}, JPG, PNG, atau WebP, maksimal 2 MB, data lokasi dibuang. Foto lama dihapus saat diganti atau saat {{data}}nya dihapus.
 
-**Tidak dibuat:** [ISI: fitur yang sengaja tidak dibuat]
+**Tidak dibuat:** aplikasi mobile, realtime, deeplink, dua bahasa. [ISI: fitur lain yang sengaja tidak dibuat]
 
 ## 4. Kapan selesai
 
-Semua jalan di Mac, tanpa layanan berbayar. Hasilnya ditunjukkan lewat repo GitHub publik dengan README dan video demo. Nomor versi dinaikkan setiap rilis.
+Hasilnya ditunjukkan lewat app yang online, repo GitHub publik dengan README, dan video demo.
 
-### Rilis 1
+### Inti
 
-- [ ] User bisa register, login, dan logout di web.
+- [ ] User bisa register, login, dan logout.
 - [ ] Kode verifikasi sampai di email dan user langsung masuk setelah memasukkannya.
-- [ ] Password bisa diganti lewat kode email di web.
-- [ ] Tambah, ubah, dan hapus {{data}} berjalan di web.
+- [ ] Password bisa diganti lewat kode email.
+- [ ] Tambah, ubah, dan hapus {{data}} berjalan.
 - [ ] [ISI: hasil yang bisa dicek untuk fitur khas app]
 - [ ] User tidak bisa membuka data milik user lain.
-- [ ] Semua test lulus.
+- [ ] Semua test lulus dan `npm audit` sudah ditangani.
 - [ ] `.env` tidak ada di repo maupun riwayat commit; `.env.example` lengkap tanpa nilai rahasia.
-- [ ] Dari clone baru, isi `.env`, lalu `docker compose up --build` langsung jalan.
-- [ ] `npm audit` sudah dijalankan dan hasilnya ditangani.
-- [ ] README berisi screenshot, diagram arsitektur, badge CI, cara menjalankan, dan link video demo web.
+- [ ] App online di Vercel; daftar sampai tambah {{data}} berhasil di sana.
+- [ ] README berisi screenshot, diagram arsitektur, badge CI, cara menjalankan, alamat app, dan link video demo.
 
-### Rilis 2
+### Opsional (yang dikerjakan saja)
 
-- [ ] Aplikasi mobile: semua yang ada di Rilis 1 berjalan di HP dan sinkron dengan web.
-- [ ] Login Google berhasil di web dan mobile.
-- [ ] Foto yang diunggah tampil di web dan mobile.
-- [ ] Link {{SLUG}}:// membuka detail {{data}} di aplikasi Android.
-- [ ] Mode gelap bisa dipilih di web dan mobile, dan semua layar tetap terbaca.
-- [ ] Aplikasi bisa dipakai dalam bahasa Indonesia dan Inggris, termasuk email kode.
-- [ ] Semua yang di Rilis 1 dicek lagi.
-- [ ] `http://localhost:3001` dan sidik jari SHA-1 kunci development build terdaftar di Google Cloud Console.
-- [ ] README dan video demo sudah diperbarui: web dan HP berdampingan (Android lewat development build, iOS dari simulator), dan realtime kalau dipakai.
+- [ ] Login Google berhasil.
+- [ ] Foto yang diunggah tampil.
+- [ ] Mode gelap bisa dipilih dan semua halaman tetap terbaca.

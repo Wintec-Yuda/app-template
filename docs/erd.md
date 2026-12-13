@@ -5,6 +5,7 @@
 ```
 users  1 ──── N  {{model}}
 users  1 ──── N  refresh_tokens
+users  1 ──── N  email_codes
 ```
 
 ## users
@@ -14,7 +15,7 @@ users  1 ──── N  refresh_tokens
 | `id` | uuid | PK |
 | `email` | varchar(254) | Unik; disimpan huruf kecil tanpa spasi di ujung |
 | `password_hash` | text | Boleh kosong (akun Google) |
-| `google_id` | text | Unik, boleh kosong; dipakai di Rilis 2 |
+| `google_id` | text | Unik, boleh kosong; dipakai kalau ada Login Google |
 | `email_verified_at` | timestamptz | Boleh kosong |
 | `created_at` | timestamptz |  |
 
@@ -25,11 +26,11 @@ users  1 ──── N  refresh_tokens
 | `id` | uuid | PK |
 | `user_id` | uuid | FK ke `users.id` |
 | [ISI] | | |
-| `photo_key` | text | Boleh kosong; hanya kalau pakai foto (Rilis 2) |
+| `photo_url` | text | Boleh kosong; hanya kalau pakai foto |
 | `created_at` | timestamptz |  |
 | `updated_at` | timestamptz |  |
 
-## refresh\_tokens
+## refresh_tokens
 
 Satu user punya banyak refresh token, satu untuk tiap perangkat yang login.
 
@@ -43,14 +44,34 @@ Satu user punya banyak refresh token, satu untuk tiap perangkat yang login.
 | `revoked_at` | timestamptz | Boleh kosong |
 | `created_at` | timestamptz |  |
 
+## email_codes
+
+Kode verifikasi, kode reset, dan `resetToken`. Satu baris per user per jenis.
+
+| Kolom | Tipe | Keterangan |
+| --- | --- | --- |
+| `user_id` | uuid | FK ke `users.id` |
+| `purpose` | enum | `verify`, `reset`, atau `reset_token` |
+| `code_hash` | text |  |
+| `attempts` | int | Jumlah salah |
+| `expires_at` | timestamptz |  |
+| `sent_at` | timestamptz | Untuk jeda kirim ulang |
+
+## rate_limits
+
+| Kolom | Tipe | Keterangan |
+| --- | --- | --- |
+| `key` | text | PK; gabungan IP dan jenis aksi |
+| `count` | int |  |
+| `reset_at` | timestamptz |  |
+
 ## Index
 
 - `{{model}} (user_id, [ISI])`, sesuai urutan daftar.
 - `refresh_tokens (user_id)` dan `refresh_tokens (family_id)`.
+- `email_codes (user_id, purpose)` unik.
 
 ## Aturan
 
-- ERD ini ditulis sebagai model di `apps/api/prisma/schema.prisma`.
-- Semua kolom dibuat sejak Rilis 1, termasuk yang baru dipakai di Rilis 2.
-- Menghapus user ikut menghapus {{data}} dan refresh token miliknya.
-- Kode verifikasi dan reset disimpan di Redis, jadi tidak punya tabel.
+- ERD ini ditulis sebagai model di `prisma/schema.prisma`.
+- Menghapus user ikut menghapus {{data}}, refresh token, dan kode miliknya.

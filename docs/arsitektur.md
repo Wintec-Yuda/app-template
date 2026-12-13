@@ -1,37 +1,30 @@
 # Arsitektur {{NAMA_APP}}
 
-Satu API NestJS melayani web (Rilis 1) dan mobile (Rilis 2): data lewat REST, kabar perubahan lewat Socket.IO (realtime, Rilis 2).
+Satu app Next.js berisi tampilan dan API sekaligus, di-deploy ke Vercel.
 
 ```
-Web (Next.js)  ──┐  REST + Socket.IO
-                 ├───────────────────▶ API (NestJS) ──▶ PostgreSQL
-Mobile (Rilis 2) ┘                       │    │
-                                         │    └──▶ Foto: folder lokal (Rilis 2)
-                                         ▼
-                                       Redis ──▶ Worker ──▶ Email (Mailpit)
-
-Login Google (Rilis 2): web/mobile ambil ID token dari Google, API memverifikasinya
+Browser ──▶ Next.js (halaman + route handler /api) ──▶ PostgreSQL (Neon)
+                          │
+                          └──▶ SMTP ──▶ Email
 ```
 
-Rincian ada di tab ERD, API, Auth, Realtime, CDN, Deeplink, dan DevOps. Urutan membuat ada di tab Rencana Sesi.
+Rincian ada di tab ERD, API, Auth, dan Keamanan. Urutan membuat ada di tab Rencana Sesi.
 
 ## Stack
 
 | Bagian | Pilihan |
 | --- | --- |
-| BE | NestJS, TypeScript, Prisma |
-| Database | PostgreSQL |
-| Auth | JWT (web: cookie httpOnly; mobile: header Authorization), password di-hash dengan bcrypt |
-| Realtime (Rilis 2) | Socket.IO |
-| Web | Next.js, TypeScript |
-| Mobile (Rilis 2) | React Native (Expo), TypeScript |
-| File | Folder lokal, dibuka lewat /uploads (Rilis 2) |
-| Deeplink | Skema {{SLUG}}://, Expo Router (Rilis 2) |
-| Worker | BullMQ dan Redis, email lewat SMTP ke Mailpit |
-| Login sosial | Google (OpenID Connect) (Rilis 2) |
-| Ambil data di web dan mobile | TanStack Query; event realtime memicu ambil ulang daftar |
-| Styling | Web: Tailwind CSS; mobile: StyleSheet bawaan |
-| Repo | Satu repo dengan npm workspaces |
+| App | Next.js (App Router), TypeScript |
+| Database | PostgreSQL di Neon, Prisma |
+| Auth | JWT dengan `jose` di cookie httpOnly, password di-hash dengan bcrypt |
+| Email | Nodemailer lewat SMTP, dikirim langsung dengan `after()` tanpa antrean |
+| Validasi | Zod, skema yang sama dipakai form dan API |
+| Ambil data | TanStack Query |
+| Form | React Hook Form |
+| Styling | Tailwind CSS |
+| Hosting | Vercel |
+
+Tidak ada Docker, Redis, atau worker. Jangan menambahnya.
 
 ## Struktur folder
 
@@ -40,29 +33,50 @@ Rincian ada di tab ERD, API, Auth, Realtime, CDN, Deeplink, dan DevOps. Urutan m
   CLAUDE.md            aturan singkat untuk sesi coding
   PROGRESS.md          sudah sampai mana
   docs/                salinan dokumen ini
-  package.json         daftar workspaces
-  docker-compose.yml
+  prisma/              schema.prisma dan migrasi
+  src/app/             halaman dan src/app/api/ (route handler)
+  src/features/        satu folder per fitur: auth, {{model}}
+  src/server/          hanya jalan di server: database, auth, email, rate limit
+  src/lib/             dipakai server dan browser: skema Zod, tipe
   .env.example
   .nvmrc               versi Node
   .github/             GitHub Actions
-  apps/
-    api/               NestJS (port 3000) dan worker, Dockerfile
-    web/               Next.js (port 3001), Dockerfile
-    mobile/            Expo (dibuat di Rilis 2, sesi 7)
-  packages/
-    shared/            dipakai web dan mobile
 ```
 
-## Isi tiap aplikasi
+- Route handler tetap tipis: validasi, cek user, lalu panggil fungsi di `src/server/`.
+- Data diambil dan diubah lewat `/api` dengan TanStack Query, bukan Server Actions.
+- Browser tidak pernah mengimpor `src/server/` (dijaga dengan `server-only`).
 
-| Bagian | Dibagi menjadi |
+## Lingkungan
+
+| Lingkungan | App | Database | Email |
+| --- | --- | --- | --- |
+| Lokal | `npm run dev`, http://localhost:3000 | Branch `dev` di Neon | Ditulis ke folder `.mail/` kalau SMTP kosong |
+| Test | Vitest dan Playwright | Branch `test` di Neon; di GitHub Actions pakai service Postgres | Sama seperti lokal |
+| Produksi | Vercel, `*.vercel.app` | Branch `main` di Neon | SMTP (misalnya Gmail dengan app password) |
+
+## Variabel .env
+
+| Variabel | Isi |
 | --- | --- |
-| `apps/api` | Modul `auth`, `users`, `{{model}}`, `mail`, `realtime`, `storage` |
-| `apps/web` | Folder per fitur: `auth`, `{{model}}`; hanya tampilan, routing, dan penyimpanan token (cookie httpOnly) |
-| `apps/mobile` | Folder per fitur: `auth`, `{{model}}`; hanya tampilan, navigasi, dan penyimpanan token (`expo-secure-store`) |
-| `packages/shared` | Skema validasi Zod, tipe data, teks `id.json` dan `en.json`, warna, klien API (penyimpanan token disuntikkan oleh web atau mobile), hook TanStack Query per fitur, hook realtime, dan logika form |
+| DATABASE_URL | Koneksi Neon yang pooled, dipakai app |
+| DIRECT_URL | Koneksi Neon langsung, dipakai migrasi |
+| JWT_SECRET | Teks acak yang panjang; beda antara lokal dan produksi |
+| APP_URL | Alamat app, dipakai untuk cek Origin |
+| SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, MAIL_FROM | Boleh kosong di lokal |
+| NEXT_PUBLIC_GOOGLE_CLIENT_ID | Hanya kalau sesi Login Google dikerjakan |
+| BLOB_READ_WRITE_TOKEN | Hanya kalau sesi Foto dikerjakan |
 
-- Yang dipakai web dan mobile ditaruh di `packages/shared`, jangan disalin. Logika (ambil data, refresh token, realtime, validasi form) ditulis sekali di `packages/shared` saat mengerjakan web (realtime: saat sesi 6); sesi mobile hanya membuat tampilan dan memakai ulang hook yang sudah ada.
-- `packages/shared` tidak boleh mengimpor `next`, `react-native`, atau `expo`. Hal yang beda antar platform (penyimpanan token, alamat socket) diberikan dari luar.
-- BE tetap memvalidasi sendiri lewat DTO.
-- `npm install` dijalankan sekali di folder utama.
+## Deploy
+
+- Repo GitHub disambungkan ke Vercel; push ke `main` langsung naik ke produksi.
+- Perintah build di Vercel: `prisma migrate deploy && next build`.
+- Variabel `.env` diisi di Vercel. Lingkungan Preview memakai branch `dev`, supaya tidak menyentuh data produksi.
+- Membuat akun Neon, Vercel, dan app password dikerjakan user.
+- Paket gratis Vercel hanya untuk pemakaian non-komersial.
+
+## Cek otomatis
+
+- GitHub Actions menjalankan lint, cek tipe, dan test saat pull request dan saat masuk ke `main`.
+- `GET /api/health` menjawab kalau app dan database hidup.
+- Node memakai versi LTS yang sama di `.nvmrc`, Vercel, dan GitHub Actions.
